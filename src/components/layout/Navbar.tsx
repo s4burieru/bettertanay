@@ -26,34 +26,39 @@ function formatDatetime(): string {
 const HOTLINES = [
   {
     labelKey: 'hotlines.coastGuard',
-    number: '0956-433-8281',
-    tel: '09564338281',
+    numbers: [{ display: '0956-433-8281', tel: '+639564338281' }],
   },
   {
     labelKey: 'hotlines.pnp',
-    number: '0907-827-9401 | 0998-598-5729',
-    tel: '09078279401',
+    numbers: [
+      { display: '0907-827-9401', tel: '+639078279401' },
+      { display: '0998-598-5729', tel: '+639985985729' },
+    ],
   },
   {
     labelKey: 'hotlines.bfp',
-    number: '0976-467-8566 | 02-8693-1717',
-    tel: '09764678566',
+    numbers: [
+      { display: '0976-467-8566', tel: '+639764678566' },
+      { display: '02-8693-1717', tel: '+63286931717' },
+    ],
   },
   {
     labelKey: 'hotlines.mdrrmo',
-    number: '0963-473-3333 | 0917-504-3344',
-    tel: '09634733333',
+    numbers: [
+      { display: '0963-473-3333', tel: '+639634733333' },
+      { display: '0917-504-3344', tel: '+639175043344' },
+    ],
   },
   {
     labelKey: 'hotlines.publicSafety',
-    number: '0963-164-0433',
-    tel: '09631640433',
+    numbers: [{ display: '0963-164-0433', tel: '+639631640433' }],
   },
 ];
 
 const Navbar: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
+  const [hotlinesOpen, setHotlinesOpen] = useState(false);
   const { t, i18n } = useTranslation('common');
   const navigate = useNavigate();
   const location = useLocation();
@@ -270,26 +275,71 @@ const Navbar: React.FC = () => {
   return (
     <nav className="sticky top-0 z-50">
       {/* ── Emergency Hotlines Bar ─────────────────────────── */}
-      <div className="bg-red-600 text-white overflow-x-auto whitespace-nowrap">
-        <div className="flex items-center px-6 py-2.5 min-w-max mx-auto gap-1">
-          <Phone className="h-3.5 w-3.5 mr-3 shrink-0 opacity-90" />
-          <span className="text-xs font-bold uppercase tracking-wide opacity-80 mr-3">
-            Tanay Emergency Hotlines
-          </span>
+      <div className="bg-red-600 text-white">
+        {/* Desktop: always-open row */}
+        <div className="hidden md:flex max-w-7xl mx-auto px-4 sm:px-6 py-2.5 items-center justify-center flex-wrap gap-x-1 gap-y-1">
+          <Phone className="h-3.5 w-3.5 mr-2 shrink-0 opacity-90" />
           {HOTLINES.map((h, i) => (
             <React.Fragment key={h.labelKey}>
-              <a
-                href={`tel:${h.tel}`}
-                className="hover:underline transition-opacity hover:opacity-80 px-4 py-1 text-xs"
-              >
+              <span className="text-xs px-2 py-0.5">
                 <span className="font-bold">{t(h.labelKey)}:</span>{' '}
-                <span className="opacity-90">{h.number}</span>
-              </a>
+                {h.numbers.map((n, j) => (
+                  <React.Fragment key={n.tel}>
+                    <a
+                      href={`tel:${n.tel}`}
+                      className="hover:underline transition-opacity hover:opacity-80 opacity-90"
+                    >
+                      {n.display}
+                    </a>
+                    {j < h.numbers.length - 1 && (
+                      <span className="opacity-50 mx-1">/</span>
+                    )}
+                  </React.Fragment>
+                ))}
+              </span>
               {i < HOTLINES.length - 1 && (
-                <span className="opacity-30 select-none mx-0.5">|</span>
+                <span className="opacity-30 select-none">|</span>
               )}
             </React.Fragment>
           ))}
+        </div>
+
+        {/* Mobile: collapsed dropdown, tap to expand */}
+        <div className="md:hidden">
+          <button
+            type="button"
+            onClick={() => setHotlinesOpen(o => !o)}
+            className="w-full flex items-center justify-center gap-2 px-4 py-2 text-xs font-bold uppercase tracking-wide"
+            aria-expanded={hotlinesOpen}
+          >
+            <Phone className="h-3.5 w-3.5 shrink-0 opacity-90" />
+            Hotlines
+            <ChevronDown
+              className={`h-3.5 w-3.5 transition-transform ${hotlinesOpen ? 'rotate-180' : ''}`}
+            />
+          </button>
+          {hotlinesOpen && (
+            <div className="px-4 pb-3 space-y-1 text-sm text-center">
+              {HOTLINES.map(h => (
+                <div key={h.labelKey}>
+                  <span className="font-bold">{t(h.labelKey)}:</span>{' '}
+                  {h.numbers.map((n, j) => (
+                    <React.Fragment key={n.tel}>
+                      <a
+                        href={`tel:${n.tel}`}
+                        className="hover:underline opacity-90"
+                      >
+                        {n.display}
+                      </a>
+                      {j < h.numbers.length - 1 && (
+                        <span className="opacity-50 mx-1">/</span>
+                      )}
+                    </React.Fragment>
+                  ))}
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       </div>
 
