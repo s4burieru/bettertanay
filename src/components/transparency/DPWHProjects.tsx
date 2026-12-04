@@ -52,6 +52,7 @@ const STATUS_COLORS: Record<string, string> = {
   Completed: 'bg-green-100 text-green-800 border-green-200',
   'On-Going': 'bg-blue-100 text-blue-800 border-blue-200',
   'Not Started': 'bg-yellow-100 text-yellow-800 border-yellow-200',
+  'Not Yet Started': 'bg-yellow-100 text-yellow-800 border-yellow-200',
   'For Procurement': 'bg-purple-100 text-purple-800 border-purple-200',
   Terminated: 'bg-red-100 text-red-800 border-red-200',
 };
@@ -60,6 +61,7 @@ const STATUS_ICONS: Record<string, typeof CheckCircle2> = {
   Completed: CheckCircle2,
   'On-Going': HardHat,
   'Not Started': Clock,
+  'Not Yet Started': Clock,
   'For Procurement': FileSearch,
   Terminated: XCircle,
 };
@@ -352,6 +354,7 @@ export default function DPWHProjects() {
               <option value="On-Going">On-Going</option>
               <option value="For Procurement">For Procurement</option>
               <option value="Not Started">Not Started</option>
+              <option value="Not Yet Started">Not Yet Started</option>
               <option value="Terminated">Terminated</option>
             </select>
             <select

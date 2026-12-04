@@ -164,7 +164,13 @@ function buildSummary(projects) {
           : status === 'For Procurement'
             ? 'forProcurement'
             : status.toLowerCase();
-    summary[key] = projects.filter(p => p.status === status).length;
+    // The API has used both "Not Started" and "Not Yet Started" for the
+    // same state, so fold both into the single notStarted summary bucket.
+    summary[key] = projects.filter(p =>
+      status === 'Not Started'
+        ? p.status === 'Not Started' || p.status === 'Not Yet Started'
+        : p.status === status
+    ).length;
   }
   return summary;
 }
