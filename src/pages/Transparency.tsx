@@ -1,46 +1,49 @@
 import { Eye, ExternalLink, ShieldCheck } from 'lucide-react';
 import SEO from '../components/seo/SEO';
 import DPWHProjects from '../components/transparency/DPWHProjects';
+import { useTranslation } from 'react-i18next';
 
 const EXTERNAL = [
   {
     label: 'Freedom of Information',
     href: 'https://www.foi.gov.ph',
-    desc: 'File an FOI request',
+    descKey: 'copy.transparencyPage.externalDescs.foi',
   },
   {
     label: 'PhilGEPS',
     href: 'https://www.philgeps.gov.ph',
-    desc: 'Government procurement portal',
+    descKey: 'copy.transparencyPage.externalDescs.philgeps',
   },
   {
     label: 'Open Data Philippines',
     href: 'https://data.gov.ph',
-    desc: 'Government datasets',
+    descKey: 'copy.transparencyPage.externalDescs.openData',
   },
   {
     label: 'BLGF – Local Finance',
     href: 'https://blgf.gov.ph',
-    desc: 'Bureau of Local Government Finance',
+    descKey: 'copy.transparencyPage.externalDescs.blgf',
   },
   {
     label: 'COA – Audit Reports',
     href: 'https://www.coa.gov.ph',
-    desc: 'Commission on Audit',
+    descKey: 'copy.transparencyPage.externalDescs.coa',
   },
   {
     label: 'DBM – Budget',
     href: 'https://www.dbm.gov.ph',
-    desc: 'Department of Budget and Management',
+    descKey: 'copy.transparencyPage.externalDescs.dbm',
   },
 ];
 
 export default function Transparency() {
+  const { t } = useTranslation('common');
+
   return (
     <>
       <SEO
-        title="Transparency"
-        description="Transparency documents, budget reports, and FOI releases for the Municipality of Tanay, Rizal."
+        title={t('copy.transparencyPage.seoTitle')}
+        description={t('copy.transparencyPage.seoDescription')}
         keywords="Tanay transparency, budget, FOI, public documents, accountability, Cavite"
       />
       <main className="grow">
@@ -61,15 +64,14 @@ export default function Transparency() {
             >
               <Eye className="h-5 w-5 text-blue-100" />
               <span className="text-blue-100 text-xs font-medium uppercase tracking-widest whitespace-nowrap">
-                Open Government
+                {t('copy.transparencyPage.eyebrow')}
               </span>
             </div>
             <h1 className="text-4xl sm:text-5xl font-black mb-3">
-              Transparency
+              {t('copy.transparencyPage.title')}
             </h1>
             <p className="text-blue-100 text-lg max-w-xl mx-auto">
-              Public documents, budget disclosures, and accountability reports
-              for the Municipality of Tanay, Rizal.
+              {t('copy.transparencyPage.subtitle')}
             </p>
           </div>
         </div>
@@ -80,13 +82,10 @@ export default function Transparency() {
             <ShieldCheck className="h-8 w-8 text-primary-600 shrink-0" />
             <div>
               <h2 className="font-black text-gray-900 text-base">
-                Full Disclosure Policy Commitment
+                {t('copy.transparencyPage.commitmentTitle')}
               </h2>
               <p className="text-sm text-gray-600 mt-0.5">
-                The Municipality of Tanay is committed to the DILG Full
-                Disclosure Policy, making all financial and performance data
-                available to the public in accordance with Republic Act 7160 and
-                Executive Order 2.
+                {t('copy.transparencyPage.commitmentDesc')}
               </p>
             </div>
           </div>
@@ -99,7 +98,7 @@ export default function Transparency() {
         <section className="bg-gray-50 py-12">
           <div className="max-w-7xl mx-auto px-4 sm:px-6">
             <h2 className="text-xl font-black text-gray-900 mb-6">
-              External Accountability Resources
+              {t('copy.transparencyPage.externalTitle')}
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {EXTERNAL.map(r => (
@@ -115,7 +114,9 @@ export default function Transparency() {
                     <div className="text-sm font-bold text-gray-900 group-hover:text-primary-700 transition-colors">
                       {r.label}
                     </div>
-                    <div className="text-xs text-gray-500 mt-0.5">{r.desc}</div>
+                    <div className="text-xs text-gray-500 mt-0.5">
+                      {t(r.descKey)}
+                    </div>
                   </div>
                 </a>
               ))}

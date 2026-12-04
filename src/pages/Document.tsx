@@ -23,6 +23,7 @@ import {
   type CategoryIndex,
 } from '../data/yamlLoader';
 import SEO from '../components/seo/SEO';
+import { useTranslation } from 'react-i18next';
 
 interface DocumentProps {
   theme?: string;
@@ -33,6 +34,7 @@ export default function Document({
   theme: initialTheme = 'default',
   categoryType,
 }: DocumentProps) {
+  const { t } = useTranslation('common');
   const { documentSlug, category } = useParams();
   const [markdownContent, setMarkdownContent] =
     useState<MarkdownContent | null>(null);
@@ -45,12 +47,12 @@ export default function Document({
   );
 
   const [breadcrumbs, setBreadcrumbs] = useState([
-    { label: 'Home', href: '/' },
+    { label: t('copy.common.home'), href: '/' },
   ]);
 
   useEffect(() => {
     if (!documentSlug || !category || !categoryType) {
-      setError('No document specified');
+      setError(t('copy.documentPage.noDocument'));
       setLoading(false);
       return;
     }
@@ -64,7 +66,9 @@ export default function Document({
         const categories = isGovernment
           ? governmentCategories.categories
           : serviceCategories.categories;
-        const sectionLabel = isGovernment ? 'Government' : 'Services';
+        const sectionLabel = isGovernment
+          ? t('nav.government')
+          : t('nav.services');
         const sectionHref = isGovernment ? '/government' : '/services';
         const categoryData = categories.find(c => c.slug === category);
 
@@ -73,7 +77,7 @@ export default function Document({
           const index = await getCategorySubcategories(documentSlug);
           setNestedIndex(index);
           setBreadcrumbs([
-            { label: 'Home', href: '/' },
+            { label: t('copy.common.home'), href: '/' },
             { label: sectionLabel, href: sectionHref },
             {
               label: categoryData?.category ?? category,
@@ -95,7 +99,7 @@ export default function Document({
         setMarkdownContent(content);
 
         setBreadcrumbs([
-          { label: 'Home', href: '/' },
+          { label: t('copy.common.home'), href: '/' },
           { label: sectionLabel, href: sectionHref },
           {
             label: categoryData?.category ?? category,
@@ -108,7 +112,7 @@ export default function Document({
         ]);
       } catch (err) {
         setError(
-          err instanceof Error ? err.message : 'Failed to load document'
+          err instanceof Error ? err.message : t('copy.documentPage.loadFailed')
         );
       } finally {
         setLoading(false);
@@ -116,12 +120,12 @@ export default function Document({
     };
 
     loadContent();
-  }, [documentSlug, category, categoryType]);
+  }, [documentSlug, category, categoryType, t]);
 
   if (loading) {
     return (
       <Section className="p-3 mb-12">
-        <Banner type="info" description="Loading document..." />
+        <Banner type="info" description={t('copy.documentPage.loading')} />
       </Section>
     );
   }
@@ -132,7 +136,7 @@ export default function Document({
         <Breadcrumbs className="mb-8" items={breadcrumbs} />
         <Banner
           type="error"
-          title="Document Not Found"
+          title={t('copy.documentPage.notFound')}
           description={error}
           icon
         />
@@ -208,7 +212,7 @@ export default function Document({
         title={markdownContent.title || documentSlug}
         description={
           markdownContent.description ||
-          `Government service information for ${documentSlug}`
+          t('copy.documentPage.seoDescription', { slug: documentSlug })
         }
         keywords={`${documentSlug}, government services, public services, local government`}
       />

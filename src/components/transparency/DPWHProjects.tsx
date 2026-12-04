@@ -1,4 +1,5 @@
 import { useState, useMemo, useEffect, Fragment } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   Search,
   ChevronDown,
@@ -93,6 +94,7 @@ function getStatusIcon(status: string) {
 }
 
 export default function DPWHProjects() {
+  const { t } = useTranslation('common');
   const [data, setData] = useState<DPWHData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -223,7 +225,7 @@ export default function DPWHProjects() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-16">
         <div className="flex items-center justify-center">
           <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary-600" />
-          <span className="ml-3 text-gray-500">Loading DPWH projects...</span>
+          <span className="ml-3 text-gray-500">{t('copy.dpwh.loading')}</span>
         </div>
       </div>
     );
@@ -234,7 +236,9 @@ export default function DPWHProjects() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
         <div className="bg-red-50 border border-red-200 rounded-xl p-6 text-center">
           <AlertTriangle className="h-8 w-8 text-red-500 mx-auto mb-2" />
-          <p className="text-red-700 font-medium">Failed to load DPWH data</p>
+          <p className="text-red-700 font-medium">
+            {t('copy.dpwh.loadFailed')}
+          </p>
           <p className="text-red-500 text-sm mt-1">{error}</p>
         </div>
       </div>
@@ -252,11 +256,11 @@ export default function DPWHProjects() {
         <div className="flex items-start sm:items-center gap-3 mb-2">
           <Building2 className="h-6 w-6 text-primary-600 shrink-0" />
           <h2 className="text-xl font-black text-gray-900 min-w-0">
-            DPWH Infrastructure Projects — Tanay, Rizal
+            {t('copy.dpwh.title')}
           </h2>
         </div>
         <p className="text-sm text-gray-500 mb-6">
-          Data sourced from{' '}
+          {t('copy.dpwh.dataSourcedFrom')}{' '}
           <a
             href="https://transparency.dpwh.gov.ph"
             target="_blank"
@@ -265,7 +269,7 @@ export default function DPWHProjects() {
           >
             transparency.dpwh.gov.ph <ExternalLink className="h-3 w-3" />
           </a>
-          . Last updated:{' '}
+          . {t('copy.dpwh.lastUpdated')}{' '}
           {new Date(data.fetchedAt).toLocaleDateString('en-PH', {
             year: 'numeric',
             month: 'long',
@@ -280,7 +284,7 @@ export default function DPWHProjects() {
               {summary.totalProjects}
             </div>
             <div className="text-[10px] sm:text-xs text-gray-500 mt-0.5 sm:mt-1 leading-tight">
-              Total Projects
+              {t('copy.dpwh.totalProjects')}
             </div>
           </div>
           <div className="bg-green-50 rounded-xl p-3 sm:p-4 border border-green-100">
@@ -288,7 +292,7 @@ export default function DPWHProjects() {
               {summary.completed}
             </div>
             <div className="text-[10px] sm:text-xs text-green-600 mt-0.5 sm:mt-1 leading-tight">
-              Completed
+              {t('copy.dpwh.completed')}
             </div>
           </div>
           <div className="bg-blue-50 rounded-xl p-3 sm:p-4 border border-blue-100">
@@ -296,7 +300,7 @@ export default function DPWHProjects() {
               {summary.ongoing}
             </div>
             <div className="text-[10px] sm:text-xs text-blue-600 mt-0.5 sm:mt-1 leading-tight">
-              On-Going
+              {t('copy.dpwh.ongoing')}
             </div>
           </div>
           <div className="bg-purple-50 rounded-xl p-3 sm:p-4 border border-purple-100">
@@ -304,7 +308,7 @@ export default function DPWHProjects() {
               {summary.forProcurement}
             </div>
             <div className="text-[10px] sm:text-xs text-purple-600 mt-0.5 sm:mt-1 leading-tight">
-              For Procurement
+              {t('copy.dpwh.forProcurement')}
             </div>
           </div>
           <div className="bg-yellow-50 rounded-xl p-3 sm:p-4 border border-yellow-100">
@@ -312,7 +316,7 @@ export default function DPWHProjects() {
               {summary.notStarted}
             </div>
             <div className="text-[10px] sm:text-xs text-yellow-600 mt-0.5 sm:mt-1 leading-tight">
-              Not Started
+              {t('copy.dpwh.notStarted')}
             </div>
           </div>
           <div className="bg-indigo-50 rounded-xl p-3 sm:p-4 border border-indigo-100">
@@ -320,7 +324,7 @@ export default function DPWHProjects() {
               {formatCurrency(summary.totalBudget)}
             </div>
             <div className="text-[10px] sm:text-xs text-indigo-600 mt-0.5 sm:mt-1 leading-tight">
-              Total Budget
+              {t('copy.dpwh.totalBudget')}
             </div>
           </div>
         </div>
@@ -331,7 +335,7 @@ export default function DPWHProjects() {
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
             <input
               type="text"
-              placeholder="Search projects, contract IDs, contractors..."
+              placeholder={t('copy.dpwh.searchPlaceholder')}
               value={search}
               onChange={e => {
                 setSearch(e.target.value);
@@ -349,13 +353,25 @@ export default function DPWHProjects() {
               }}
               className="w-full lg:w-auto text-sm border border-gray-200 rounded-lg pl-3 pr-8 lg:pr-10 py-2 focus:ring-2 focus:ring-primary-500 outline-none"
             >
-              <option value="All">All Statuses</option>
-              <option value="Completed">Completed</option>
-              <option value="On-Going">On-Going</option>
-              <option value="For Procurement">For Procurement</option>
-              <option value="Not Started">Not Started</option>
-              <option value="Not Yet Started">Not Yet Started</option>
-              <option value="Terminated">Terminated</option>
+              <option value="All">{t('copy.dpwh.allStatuses')}</option>
+              <option value="Completed">
+                {t('copy.dpwh.statuses.Completed')}
+              </option>
+              <option value="On-Going">
+                {t('copy.dpwh.statuses.On-Going')}
+              </option>
+              <option value="For Procurement">
+                {t('copy.dpwh.statuses.For Procurement')}
+              </option>
+              <option value="Not Started">
+                {t('copy.dpwh.statuses.Not Started')}
+              </option>
+              <option value="Not Yet Started">
+                {t('copy.dpwh.statuses.Not Yet Started')}
+              </option>
+              <option value="Terminated">
+                {t('copy.dpwh.statuses.Terminated')}
+              </option>
             </select>
             <select
               value={categoryFilter}
@@ -367,7 +383,7 @@ export default function DPWHProjects() {
             >
               {categories.map(c => (
                 <option key={c} value={c}>
-                  {c === 'All' ? 'All Categories' : c}
+                  {c === 'All' ? t('copy.dpwh.allCategories') : c}
                 </option>
               ))}
             </select>
@@ -381,7 +397,7 @@ export default function DPWHProjects() {
             >
               {years.map(y => (
                 <option key={y} value={y}>
-                  {y === 'All' ? 'All Years' : y}
+                  {y === 'All' ? t('copy.dpwh.allYears') : y}
                 </option>
               ))}
             </select>
@@ -397,7 +413,7 @@ export default function DPWHProjects() {
         {/* Mobile sort control */}
         <div className="lg:hidden flex items-center gap-2 mb-3">
           <span className="text-xs font-semibold text-gray-500 uppercase tracking-wider shrink-0">
-            Sort
+            {t('copy.dpwh.sort')}
           </span>
           <select
             value={sortField}
@@ -407,25 +423,33 @@ export default function DPWHProjects() {
             }}
             className="flex-1 min-w-0 text-sm border border-gray-200 rounded-lg pl-3 pr-8 py-2 focus:ring-2 focus:ring-primary-500 outline-none"
           >
-            <option value="infraYear">Year</option>
-            <option value="contractId">Contract ID</option>
-            <option value="description">Description</option>
-            <option value="status">Status</option>
-            <option value="budget">Budget</option>
-            <option value="progress">Progress</option>
-            <option value="contractor">Contractor</option>
+            <option value="infraYear">{t('copy.dpwh.fields.year')}</option>
+            <option value="contractId">
+              {t('copy.dpwh.fields.contractId')}
+            </option>
+            <option value="description">
+              {t('copy.dpwh.fields.description')}
+            </option>
+            <option value="status">{t('copy.dpwh.fields.status')}</option>
+            <option value="budget">{t('copy.dpwh.fields.budget')}</option>
+            <option value="progress">{t('copy.dpwh.fields.progress')}</option>
+            <option value="contractor">
+              {t('copy.dpwh.fields.contractor')}
+            </option>
           </select>
           <button
             onClick={() => setSortDir(d => (d === 'asc' ? 'desc' : 'asc'))}
             className="flex items-center gap-1 px-3 py-2 text-xs font-medium border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors shrink-0"
-            aria-label="Toggle sort direction"
+            aria-label={t('copy.dpwh.toggleSort')}
           >
             {sortDir === 'asc' ? (
               <ChevronUp className="h-4 w-4" />
             ) : (
               <ChevronDown className="h-4 w-4" />
             )}
-            <span>{sortDir === 'asc' ? 'Asc' : 'Desc'}</span>
+            <span>
+              {sortDir === 'asc' ? t('copy.dpwh.asc') : t('copy.dpwh.desc')}
+            </span>
           </button>
         </div>
 
@@ -466,7 +490,7 @@ export default function DPWHProjects() {
                 <dl className="mt-3 grid grid-cols-2 gap-x-3 gap-y-2 text-xs">
                   <div className="min-w-0">
                     <dt className="text-[10px] font-semibold text-gray-500 uppercase tracking-wider">
-                      Category
+                      {t('copy.dpwh.fields.category')}
                     </dt>
                     <dd className="text-gray-700 mt-0.5 flex items-center gap-1">
                       <CatIcon className="h-3.5 w-3.5 text-gray-400 shrink-0" />
@@ -475,7 +499,7 @@ export default function DPWHProjects() {
                   </div>
                   <div className="min-w-0">
                     <dt className="text-[10px] font-semibold text-gray-500 uppercase tracking-wider">
-                      Budget
+                      {t('copy.dpwh.fields.budget')}
                     </dt>
                     <dd className="text-gray-700 mt-0.5 font-medium">
                       {formatCurrency(project.budget)}
@@ -483,7 +507,7 @@ export default function DPWHProjects() {
                   </div>
                   <div className="min-w-0">
                     <dt className="text-[10px] font-semibold text-gray-500 uppercase tracking-wider">
-                      Progress
+                      {t('copy.dpwh.fields.progress')}
                     </dt>
                     <dd className="mt-0.5">
                       <div className="flex items-center gap-2">
@@ -507,7 +531,7 @@ export default function DPWHProjects() {
                   </div>
                   <div className="min-w-0">
                     <dt className="text-[10px] font-semibold text-gray-500 uppercase tracking-wider">
-                      Year
+                      {t('copy.dpwh.fields.year')}
                     </dt>
                     <dd className="text-gray-700 mt-0.5">
                       {project.infraYear}
@@ -515,7 +539,7 @@ export default function DPWHProjects() {
                   </div>
                   <div className="col-span-2 min-w-0">
                     <dt className="text-[10px] font-semibold text-gray-500 uppercase tracking-wider">
-                      Contractor
+                      {t('copy.dpwh.fields.contractor')}
                     </dt>
                     <dd
                       className="text-gray-700 mt-0.5 line-clamp-1"
@@ -530,7 +554,7 @@ export default function DPWHProjects() {
                   <div className="mt-3 pt-3 border-t border-gray-100 space-y-2">
                     <div>
                       <span className="text-[10px] font-semibold text-gray-500 uppercase tracking-wider">
-                        Program
+                        {t('copy.dpwh.fields.program')}
                       </span>
                       <p className="text-gray-700 mt-0.5 text-xs">
                         {project.programName || '\u2014'}
@@ -538,7 +562,7 @@ export default function DPWHProjects() {
                     </div>
                     <div>
                       <span className="text-[10px] font-semibold text-gray-500 uppercase tracking-wider">
-                        Source of Funds
+                        {t('copy.dpwh.fields.sourceOfFunds')}
                       </span>
                       <p className="text-gray-700 mt-0.5 text-xs">
                         {project.sourceOfFunds || '\u2014'}
@@ -554,7 +578,9 @@ export default function DPWHProjects() {
                     <ChevronDown className="h-3.5 w-3.5" />
                   )}
                   <span className="uppercase tracking-wider text-[10px]">
-                    {isExpanded ? 'Hide details' : 'View details'}
+                    {isExpanded
+                      ? t('copy.dpwh.hideDetails')
+                      : t('copy.dpwh.viewDetails')}
                   </span>
                 </div>
               </article>
@@ -563,7 +589,7 @@ export default function DPWHProjects() {
           {paginated.length === 0 && (
             <div className="bg-white rounded-xl border border-gray-200 py-12 text-center text-gray-500">
               <BarChart3 className="h-8 w-8 mx-auto mb-2 text-gray-300" />
-              No projects match your filters.
+              {t('copy.dpwh.noMatches')}
             </div>
           )}
         </div>
@@ -573,14 +599,30 @@ export default function DPWHProjects() {
           <table className="min-w-full divide-y divide-gray-200">
             <thead className="bg-gray-50">
               <tr>
-                <SortHeader field="contractId">Contract ID</SortHeader>
-                <SortHeader field="description">Description</SortHeader>
-                <SortHeader field="category">Category</SortHeader>
-                <SortHeader field="status">Status</SortHeader>
-                <SortHeader field="budget">Budget</SortHeader>
-                <SortHeader field="progress">Progress</SortHeader>
-                <SortHeader field="infraYear">Year</SortHeader>
-                <SortHeader field="contractor">Contractor</SortHeader>
+                <SortHeader field="contractId">
+                  {t('copy.dpwh.fields.contractId')}
+                </SortHeader>
+                <SortHeader field="description">
+                  {t('copy.dpwh.fields.description')}
+                </SortHeader>
+                <SortHeader field="category">
+                  {t('copy.dpwh.fields.category')}
+                </SortHeader>
+                <SortHeader field="status">
+                  {t('copy.dpwh.fields.status')}
+                </SortHeader>
+                <SortHeader field="budget">
+                  {t('copy.dpwh.fields.budget')}
+                </SortHeader>
+                <SortHeader field="progress">
+                  {t('copy.dpwh.fields.progress')}
+                </SortHeader>
+                <SortHeader field="infraYear">
+                  {t('copy.dpwh.fields.year')}
+                </SortHeader>
+                <SortHeader field="contractor">
+                  {t('copy.dpwh.fields.contractor')}
+                </SortHeader>
               </tr>
             </thead>
             <tbody className="bg-white divide-y divide-gray-100">
@@ -661,7 +703,7 @@ export default function DPWHProjects() {
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
                             <div>
                               <span className="font-semibold text-gray-500 text-xs uppercase tracking-wider">
-                                Description
+                                {t('copy.dpwh.fields.description')}
                               </span>
                               <p className="text-gray-700 mt-1">
                                 {project.description || '\u2014'}
@@ -669,7 +711,7 @@ export default function DPWHProjects() {
                             </div>
                             <div>
                               <span className="font-semibold text-gray-500 text-xs uppercase tracking-wider">
-                                Contractor
+                                {t('copy.dpwh.fields.contractor')}
                               </span>
                               <p className="text-gray-700 mt-1">
                                 {project.contractor || '\u2014'}
@@ -677,7 +719,7 @@ export default function DPWHProjects() {
                             </div>
                             <div>
                               <span className="font-semibold text-gray-500 text-xs uppercase tracking-wider">
-                                Program
+                                {t('copy.dpwh.fields.program')}
                               </span>
                               <p className="text-gray-700 mt-1">
                                 {project.programName || '\u2014'}
@@ -685,7 +727,7 @@ export default function DPWHProjects() {
                             </div>
                             <div>
                               <span className="font-semibold text-gray-500 text-xs uppercase tracking-wider">
-                                Source of Funds
+                                {t('copy.dpwh.fields.sourceOfFunds')}
                               </span>
                               <p className="text-gray-700 mt-1">
                                 {project.sourceOfFunds || '\u2014'}
@@ -705,7 +747,7 @@ export default function DPWHProjects() {
                     className="px-3 py-12 text-center text-gray-500"
                   >
                     <BarChart3 className="h-8 w-8 mx-auto mb-2 text-gray-300" />
-                    No projects match your filters.
+                    {t('copy.dpwh.noMatches')}
                   </td>
                 </tr>
               )}
@@ -717,9 +759,11 @@ export default function DPWHProjects() {
         {totalPages > 1 && (
           <div className="flex flex-col sm:flex-row items-center justify-between gap-3 mt-4">
             <p className="text-sm text-gray-500">
-              Showing {(page - 1) * perPage + 1}–
-              {Math.min(page * perPage, filtered.length)} of {filtered.length}{' '}
-              projects
+              {t('copy.dpwh.showing', {
+                start: (page - 1) * perPage + 1,
+                end: Math.min(page * perPage, filtered.length),
+                total: filtered.length,
+              })}
             </p>
             <div className="flex flex-wrap gap-1">
               <button
@@ -727,7 +771,7 @@ export default function DPWHProjects() {
                 disabled={page === 1}
                 className="px-3 py-1.5 text-sm border border-gray-200 rounded-lg disabled:opacity-50 hover:bg-gray-50 transition-colors"
               >
-                Previous
+                {t('copy.dpwh.previous')}
               </button>
               {Array.from({ length: Math.min(totalPages, 5) }, (_, i) => {
                 const start = Math.max(1, Math.min(page - 2, totalPages - 4));
@@ -752,7 +796,7 @@ export default function DPWHProjects() {
                 disabled={page === totalPages}
                 className="px-3 py-1.5 text-sm border border-gray-200 rounded-lg disabled:opacity-50 hover:bg-gray-50 transition-colors"
               >
-                Next
+                {t('copy.dpwh.next')}
               </button>
             </div>
           </div>
@@ -760,8 +804,7 @@ export default function DPWHProjects() {
 
         {/* Footer note */}
         <p className="text-xs text-gray-400 mt-4">
-          Data retrieved from the DPWH Transparency Portal API. For the most
-          up-to-date information, visit{' '}
+          {t('copy.dpwh.footerNote')}{' '}
           <a
             href="https://transparency.dpwh.gov.ph"
             target="_blank"

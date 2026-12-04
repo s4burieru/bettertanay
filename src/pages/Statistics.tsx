@@ -15,67 +15,68 @@ import {
 } from 'lucide-react';
 import SEO from '../components/seo/SEO';
 import { AnimatedNumber } from '../components/ui/AnimatedNumber';
+import { useTranslation } from 'react-i18next';
 
 const STATS = [
   {
     icon: Users,
     value: '139,420',
-    label: 'Population',
-    desc: '2020 PSA Census data',
+    labelKey: 'copy.statisticsPage.stats.population.label',
+    descKey: 'copy.statisticsPage.stats.population.desc',
   },
   {
     icon: MapPin,
     value: '20',
-    label: 'Barangays',
-    desc: 'Political subdivisions',
+    labelKey: 'copy.statisticsPage.stats.barangays.label',
+    descKey: 'copy.statisticsPage.stats.barangays.desc',
   },
   {
     icon: Map,
     value: '200.00',
     suffix: ' km²',
-    label: 'Total Land Area',
-    desc: 'Municipal land area',
+    labelKey: 'copy.statisticsPage.stats.area.label',
+    descKey: 'copy.statisticsPage.stats.area.desc',
   },
   {
     icon: Building2,
     value: '1',
     suffix: 'st Class',
-    label: 'Income Classification',
-    desc: 'Municipal income class',
+    labelKey: 'copy.statisticsPage.stats.classification.label',
+    descKey: 'copy.statisticsPage.stats.classification.desc',
   },
   {
     icon: TrendingUp,
     value: '3.60',
     suffix: '%',
-    label: 'Annual Growth Rate',
-    desc: '2015–2020 census period',
+    labelKey: 'copy.statisticsPage.stats.growth.label',
+    descKey: 'copy.statisticsPage.stats.growth.desc',
   },
   {
     icon: Users,
     value: '69,466',
-    label: 'Registered Voters',
-    desc: '2019 COMELEC data',
+    labelKey: 'copy.statisticsPage.stats.voters.label',
+    descKey: 'copy.statisticsPage.stats.voters.desc',
   },
   {
     icon: Map,
     value: '10.5',
     suffix: ' m',
-    label: 'Elevation',
-    desc: 'Above sea level',
+    labelKey: 'copy.statisticsPage.stats.elevation.label',
+    descKey: 'copy.statisticsPage.stats.elevation.desc',
   },
   {
     icon: Trophy,
     value: '76',
     suffix: 'th',
-    label: 'CMCI Overall Rank',
-    desc: '2024 CMCI municipal ranking',
+    labelKey: 'copy.statisticsPage.stats.cmciRank.label',
+    descKey: 'copy.statisticsPage.stats.cmciRank.desc',
   },
 ];
 
 const CMCI_PILLARS = [
   {
     icon: Zap,
-    label: 'Economic Dynamism',
+    labelKey: 'copy.statisticsPage.pillars.economicDynamism',
     rank: '66th',
     score: '4.209',
     color: 'text-yellow-700 bg-yellow-50 border-yellow-200',
@@ -89,7 +90,7 @@ const CMCI_PILLARS = [
 
   {
     icon: Building2,
-    label: 'Government Efficiency',
+    labelKey: 'copy.statisticsPage.pillars.governmentEfficiency',
     rank: '66th',
     score: '9.2674',
     color: 'text-blue-700 bg-blue-50 border-blue-200',
@@ -103,7 +104,7 @@ const CMCI_PILLARS = [
 
   {
     icon: Globe,
-    label: 'Infrastructure',
+    labelKey: 'copy.statisticsPage.pillars.infrastructure',
     rank: '35th',
     score: '3.2366',
     color: 'text-purple-700 bg-purple-50 border-purple-200',
@@ -117,7 +118,7 @@ const CMCI_PILLARS = [
 
   {
     icon: Shield,
-    label: 'Resiliency',
+    labelKey: 'copy.statisticsPage.pillars.resiliency',
     rank: '69th',
     score: '11.6864',
     color: 'text-green-700 bg-green-50 border-green-200',
@@ -131,7 +132,7 @@ const CMCI_PILLARS = [
 
   {
     icon: Lightbulb,
-    label: 'Innovation',
+    labelKey: 'copy.statisticsPage.pillars.innovation',
     rank: '57th',
     score: '7.5023',
     color: 'text-orange-700 bg-orange-50 border-orange-200',
@@ -148,36 +149,38 @@ const RESOURCES = [
   {
     label: 'Philippine Statistics Authority',
     href: 'https://psa.gov.ph',
-    desc: 'Census & population data',
+    descKey: 'copy.statisticsPage.resourceDescs.psa',
   },
   {
     label: 'PhilAtlas – Tanay',
     href: 'https://www.philatlas.com/luzon/r04a/rizal/tanay.html',
-    desc: 'Geographic & demographic data',
+    descKey: 'copy.statisticsPage.resourceDescs.philatlas',
   },
   {
     label: 'DTI CMCI Profile – Tanay',
     href: 'https://cmci.dti.gov.ph/lgu-profile.php?lgu=Tanay',
-    desc: 'City/municipality competitiveness index',
+    descKey: 'copy.statisticsPage.resourceDescs.dti',
   },
   {
     label: 'Open Data Philippines',
     href: 'https://data.gov.ph',
-    desc: 'Government open datasets',
+    descKey: 'copy.statisticsPage.resourceDescs.openData',
   },
   {
     label: 'BLGF – Local Finance',
     href: 'https://blgf.gov.ph',
-    desc: 'Bureau of Local Government Finance',
+    descKey: 'copy.statisticsPage.resourceDescs.blgf',
   },
 ];
 
 export default function Statistics() {
+  const { t } = useTranslation('common');
+
   return (
     <>
       <SEO
-        title="Statistics"
-        description="Key statistics and demographic data for the Municipality of Tanay, Rizal."
+        title={t('copy.statisticsPage.seoTitle')}
+        description={t('copy.statisticsPage.seoDescription')}
         keywords="Tanay statistics, Rizal demographics, population data, municipality profile, CMCI"
       />
       <main className="grow">
@@ -198,13 +201,14 @@ export default function Statistics() {
             >
               <BarChart3 className="h-5 w-5 text-blue-100" />
               <span className="text-blue-100 text-xs font-medium uppercase tracking-widest">
-                Municipality of Tanay
+                {t('copy.statisticsPage.eyebrow')}
               </span>
             </div>
-            <h1 className="text-4xl sm:text-5xl font-black mb-3">Statistics</h1>
+            <h1 className="text-4xl sm:text-5xl font-black mb-3">
+              {t('copy.statisticsPage.title')}
+            </h1>
             <p className="text-blue-100 text-lg max-w-xl mx-auto">
-              Key figures and competitiveness data for Tanay, Rizal based on
-              official government sources.
+              {t('copy.statisticsPage.subtitle')}
             </p>
           </div>
         </div>
@@ -215,7 +219,7 @@ export default function Statistics() {
             <div className="flex items-center justify-between mb-6">
               <div>
                 <h2 className="text-xl font-black text-gray-900">
-                  Municipal Profile
+                  {t('copy.statisticsPage.municipalProfile')}
                 </h2>
                 <p className="text-sm text-gray-500 mt-0.5">
                   Mayor Rex Manuel C. Tanjuatco · M.H. Del Pilar Street, Plaza
@@ -233,9 +237,9 @@ export default function Statistics() {
               </a>
             </div>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-              {STATS.map(({ icon: Icon, value, suffix, label, desc }) => (
+              {STATS.map(({ icon: Icon, value, suffix, labelKey, descKey }) => (
                 <div
-                  key={label}
+                  key={labelKey}
                   className="bg-gray-50 rounded-xl p-5 border border-gray-100 border-t-5 border-t-primary-700 hover:shadow-md transition-shadow"
                 >
                   <div className="bg-primary-100 text-primary-700 w-9 h-9 rounded-lg flex items-center justify-center mb-3">
@@ -250,9 +254,9 @@ export default function Statistics() {
                     {suffix}
                   </div>
                   <div className="text-sm font-semibold text-gray-800 mb-0.5">
-                    {label}
+                    {t(labelKey)}
                   </div>
-                  <div className="text-xs text-gray-500">{desc}</div>
+                  <div className="text-xs text-gray-500">{t(descKey)}</div>
                 </div>
               ))}
             </div>
@@ -265,7 +269,7 @@ export default function Statistics() {
             <div className="flex items-start justify-between gap-4 mb-2">
               <div>
                 <h2 className="text-xl font-black text-gray-900">
-                  DTI CMCI 2024 — 5 Pillars
+                  {t('copy.statisticsPage.cmciTitle')}
                 </h2>
                 <p className="text-sm text-gray-500 mt-0.5">
                   Cities &amp; Municipalities Competitiveness Index · 149th
@@ -278,7 +282,7 @@ export default function Statistics() {
                 rel="noopener noreferrer"
                 className="shrink-0 hidden sm:flex items-center gap-1.5 text-sm font-semibold text-primary-700 hover:text-primary-800 transition-colors"
               >
-                Full Profile
+                {t('copy.statisticsPage.fullProfile')}
                 <ExternalLink className="h-3.5 w-3.5" />
               </a>
             </div>
@@ -288,13 +292,10 @@ export default function Statistics() {
               <Lightbulb className="h-5 w-5 text-orange-500 shrink-0 mt-0.5" />
               <div>
                 <p className="text-sm font-bold text-orange-800">
-                  Rizal Province ranked as the Most Competitive Province in the
-                  Philippines.
+                  {t('copy.statisticsPage.calloutTitle')}
                 </p>
                 <p className="text-xs text-orange-700 mt-0.5">
-                  Based on the 2024 DTI Cities and Municipalities
-                  Competitiveness Index (CMCI), Rizal ranked 1st nationwide in
-                  overall provincial competitiveness.
+                  {t('copy.statisticsPage.calloutDesc')}
                 </p>
               </div>
             </div>
@@ -303,14 +304,17 @@ export default function Statistics() {
               {CMCI_PILLARS.map(
                 ({
                   icon: Icon,
-                  label,
+                  labelKey,
                   rank,
                   score,
                   color,
                   iconColor,
                   highlights,
                 }) => (
-                  <div key={label} className={`rounded-xl border p-5 ${color}`}>
+                  <div
+                    key={labelKey}
+                    className={`rounded-xl border p-5 ${color}`}
+                  >
                     <div className="flex items-center gap-3 mb-3">
                       <div
                         className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 ${iconColor}`}
@@ -319,17 +323,19 @@ export default function Statistics() {
                       </div>
                       <div>
                         <div className="font-black text-sm leading-tight">
-                          {label}
+                          {t(labelKey)}
                         </div>
                         <div className="text-xs opacity-70 font-medium">
-                          Score: {score}
+                          {t('copy.statisticsPage.score', { score })}
                         </div>
                       </div>
                       <div className="ml-auto text-right">
                         <div className="text-lg font-black leading-none">
                           {rank}
                         </div>
-                        <div className="text-xs opacity-60">rank</div>
+                        <div className="text-xs opacity-60">
+                          {t('copy.statisticsPage.rank')}
+                        </div>
                       </div>
                     </div>
                     <ul className="space-y-1">
@@ -354,12 +360,11 @@ export default function Statistics() {
         <section className="bg-white py-12 border-b border-gray-100">
           <div className="max-w-7xl mx-auto px-4 sm:px-6">
             <h2 className="text-xl font-black text-gray-900 mb-2">
-              20 Barangays of Tanay, Rizal
+              {t('copy.statisticsPage.barangaysTitle')}
             </h2>
 
             <p className="text-sm text-gray-500 mb-6">
-              Population figures from the 2020 Philippine Statistics Authority
-              (PSA) Census
+              {t('copy.statisticsPage.barangaysDesc')}
             </p>
 
             <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
@@ -410,7 +415,7 @@ export default function Statistics() {
         <section className="bg-gray-50 py-12">
           <div className="max-w-7xl mx-auto px-4 sm:px-6">
             <h2 className="text-xl font-black text-gray-900 mb-6">
-              Data Sources &amp; Resources
+              {t('copy.statisticsPage.dataSourcesTitle')}
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {RESOURCES.map(r => (
@@ -426,7 +431,9 @@ export default function Statistics() {
                     <div className="text-sm font-bold text-gray-900 group-hover:text-primary-700 transition-colors">
                       {r.label}
                     </div>
-                    <div className="text-xs text-gray-500 mt-0.5">{r.desc}</div>
+                    <div className="text-xs text-gray-500 mt-0.5">
+                      {t(r.descKey)}
+                    </div>
                   </div>
                   <ExternalLink className="h-4 w-4 text-gray-400 shrink-0 mt-0.5" />
                 </a>

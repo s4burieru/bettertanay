@@ -21,6 +21,7 @@ import {
 } from 'lucide-react';
 import SEO from '../components/seo/SEO';
 import { useScrollReveal } from '../hooks/useScrollReveal';
+import { useTranslation } from 'react-i18next';
 import establishmentsData from '../../content/tourism/establishments.json';
 
 interface Establishment {
@@ -97,47 +98,38 @@ const CULTURE_HIGHLIGHTS = [
     icon: Landmark,
     color: 'bg-amber-50 border-amber-200 text-amber-800',
     iconColor: 'bg-amber-100 text-amber-700',
-    title: 'Historical Identity',
-    subtitle: 'A Town Rooted in Faith and History',
-    body: 'Tanay is known for its deep historical roots, centuries-old traditions, and strong cultural identity. Founded during the Spanish colonial era, the town remains home to preserved heritage landmarks and enduring local customs passed through generations.',
+    key: 'identity',
   },
   {
     icon: Landmark,
     color: 'bg-stone-50 border-stone-200 text-stone-800',
     iconColor: 'bg-stone-100 text-stone-700',
-    title: 'Churches & Pilgrimage',
-    subtitle: 'Churches · Monasteries · Spiritual Destinations',
-    body: 'The historic San Ildefonso de Toledo Parish Church stands as one of Rizal’s oldest churches, showcasing remarkable Baroque architecture and religious heritage. Tanay is also home to pilgrimage destinations such as Regina RICA, attracting visitors seeking peace, reflection, and scenic mountain views.',
+    key: 'churches',
   },
   {
     icon: Tent,
     color: 'bg-green-50 border-green-200 text-green-800',
     iconColor: 'bg-green-100 text-green-700',
-    title: 'Festivals & Local Culture',
-    subtitle: 'Hane Festival · Arts · Traditions',
-    body: 'The vibrant Hane Festival celebrates the unity, resilience, and culture of the people of Tanay. Inspired by the local expression “Hane,” meaning agreement or togetherness, the festival features street dancing, cultural performances, local crafts, music, and community celebrations every November.',
+    key: 'festivals',
   },
   {
     icon: Wheat,
     color: 'bg-orange-50 border-orange-200 text-orange-800',
     iconColor: 'bg-orange-100 text-orange-700',
-    title: 'Nature & Adventure Tourism',
-    subtitle: 'Mountains · Rivers · Waterfalls · Trails',
-    body: 'Known as one of Rizal’s top eco-tourism destinations, Tanay offers breathtaking landscapes and outdoor adventures. Visitors explore destinations such as Daranak Falls, Masungi Georeserve, and the scenic Sierra Madre mountain ranges, famous for hiking, camping, biking, and nature escapes.',
+    key: 'nature',
   },
   {
     icon: Droplets,
     color: 'bg-blue-50 border-blue-200 text-blue-800',
     iconColor: 'bg-blue-100 text-blue-700',
-    title: 'Scenic Highlands & Eco Destinations',
-    subtitle: 'Sea of Clouds · Sierra Madre Views · Nature Escapes',
-    body: 'From mountain viewpoints and riverside retreats to cool highland resorts, Tanay has become a favorite destination for travelers seeking nature, adventure, and relaxation just outside Metro Manila.',
+    key: 'highlands',
   },
 ];
 
 // ── Index Page ────────────────────────────────────────────────────────────────
 
 function TourismIndex() {
+  const { t } = useTranslation('common');
   const heroRef = useScrollReveal<HTMLDivElement>();
   const cultureRef = useScrollReveal<HTMLDivElement>();
   const catsRef = useScrollReveal<HTMLDivElement>();
@@ -146,24 +138,11 @@ function TourismIndex() {
   const categories: Category[] = establishmentsData.categories;
   const establishments: Establishment[] = establishmentsData.establishments;
 
-  const CATEGORY_DESCS: Record<string, string> = {
-    heritage:
-      'Historical shrines, colonial churches, a community museum, and living craft traditions.',
-    nature:
-      'Spring-fed pools and private resorts using cold, chemical-free natural water.',
-    farms:
-      'Agri-eco parks, farmstays, orchards, and farm-to-table experiences.',
-    stay: 'Function halls, glamping cabins, and vacation home rentals.',
-    restaurants:
-      'Cafés, restaurants, and catering services featuring local Tanay cuisine.',
-    adventure: 'Outdoor adventure parks and eco-nature activities.',
-  };
-
   return (
     <>
       <SEO
-        title="Tourism"
-        description="Discover Tanay, Rizal — a gateway to the Sierra Madre featuring breathtaking nature destinations, waterfalls, mountain views, pilgrimage sites, and vibrant eco-cultural tourism experiences."
+        title={t('copy.tourismPage.seoTitle')}
+        description={t('copy.tourismPage.seoDescription')}
         keywords="Tanay Rizal tourism, Tanay waterfalls, Daraitan River, Sierra Madre hiking, Tanay mountains, Rizal eco tourism, Regina Rica, Batlag Falls, Calinawan Cave, Tinipak River, Tanay adventure"
       />
 
@@ -188,26 +167,25 @@ function TourismIndex() {
             </span>
           </div>
           <h1 className="text-4xl sm:text-5xl font-black mb-3 leading-tight">
-            Tourism
+            {t('copy.tourismPage.title')}
           </h1>
           <p className="text-2xl font-bold text-blue-200 mb-2">
-            "Home of Adventure and Nature Experience"
+            {t('copy.tourismPage.tagline')}
           </p>
           <p className="text-blue-100 text-lg max-w-xl mb-4">
-            Discover Tanay — known for breathtaking mountain views, historic
-            churches, eco-tourism destinations, waterfalls and rivers, adventure
-            trails, rich cultural heritage, and the vibrant Hane Festival in the
-            heart of Rizal.
+            {t('copy.tourismPage.subtitle')}
           </p>
           <div className="flex flex-wrap items-center gap-2 mb-6">
             <span className="bg-white/10 border border-white/20 text-white text-xs font-bold px-3 py-1 rounded-full">
-              "Hane" — A Symbol of Unity
+              {t('copy.tourismPage.unityBadge')}
             </span>
             <span className="bg-white/10 border border-white/20 text-white text-xs font-bold px-3 py-1 rounded-full">
-              Gateway to Rizal&#8217;s Nature Escapes
+              {t('copy.tourismPage.gatewayBadge')}
             </span>
             <span className="bg-white/10 border border-white/20 text-white text-xs font-bold px-3 py-1 rounded-full">
-              {establishments.length} Establishments
+              {t('copy.tourismPage.establishmentsBadge', {
+                count: establishments.length,
+              })}
             </span>
           </div>
           <a
@@ -217,7 +195,7 @@ function TourismIndex() {
             className="inline-flex items-center gap-2 px-5 py-2.5 bg-white text-primary-700 font-bold text-sm rounded-lg hover:bg-blue-50 transition-colors"
           >
             <Facebook className="h-4 w-4" />
-            Follow @TanayTourism
+            {t('copy.tourismPage.follow')}
           </a>
         </div>
       </div>
@@ -227,7 +205,7 @@ function TourismIndex() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div ref={catsRef} className="reveal mb-8">
             <h2 className="text-2xl font-black text-gray-900">
-              Browse by Category
+              {t('copy.tourismPage.browseByCategory')}
             </h2>
           </div>
           <div
@@ -252,17 +230,22 @@ function TourismIndex() {
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center justify-between gap-2">
                       <h3 className="font-black text-base text-gray-900">
-                        {cat.label}
+                        {t(`copy.tourismPage.categories.${cat.id}`, cat.label)}
                       </h3>
                       <ChevronRight className="h-4 w-4 shrink-0 text-gray-400 group-hover:text-primary-600 group-hover:translate-x-0.5 transition-all" />
                     </div>
                     <p className="text-xs text-gray-500 mt-1 leading-relaxed">
-                      {CATEGORY_DESCS[cat.id] ?? ''}
+                      {t(`copy.tourismPage.categoryDescs.${cat.id}`)}
                     </p>
                     <span
                       className={`inline-block mt-3 text-xs font-bold px-2 py-0.5 rounded-full ${colors.pill}`}
                     >
-                      {count} listing{count !== 1 ? 's' : ''}
+                      {t(
+                        count === 1
+                          ? 'copy.tourismPage.listingOne'
+                          : 'copy.tourismPage.listingMany',
+                        { count }
+                      )}
                     </span>
                   </div>
                 </Link>
@@ -279,33 +262,35 @@ function TourismIndex() {
             <div className="flex items-center gap-2 mb-1">
               <Star className="h-4 w-4 text-amber-500" />
               <span className="text-xs font-bold text-amber-600 uppercase tracking-widest">
-                Culture & Identity
+                {t('copy.tourismPage.cultureEyebrow')}
               </span>
             </div>
             <h2 className="text-2xl font-black text-gray-900">
-              What Makes Tanay Unique
+              {t('copy.tourismPage.cultureTitle')}
             </h2>
           </div>
           <div
             ref={cultureRef}
             className="reveal-stagger grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4"
           >
-            {CULTURE_HIGHLIGHTS.map(
-              ({ icon: Icon, color, iconColor, title, subtitle, body }) => (
-                <div key={title} className={`rounded-xl border p-5 ${color}`}>
-                  <div
-                    className={`w-9 h-9 rounded-lg flex items-center justify-center mb-3 ${iconColor}`}
-                  >
-                    <Icon className="h-4 w-4" />
-                  </div>
-                  <h3 className="font-black text-sm mb-0.5">{title}</h3>
-                  <p className="text-xs font-semibold opacity-70 mb-2 leading-relaxed">
-                    {subtitle}
-                  </p>
-                  <p className="text-xs leading-relaxed opacity-80">{body}</p>
+            {CULTURE_HIGHLIGHTS.map(({ icon: Icon, color, iconColor, key }) => (
+              <div key={key} className={`rounded-xl border p-5 ${color}`}>
+                <div
+                  className={`w-9 h-9 rounded-lg flex items-center justify-center mb-3 ${iconColor}`}
+                >
+                  <Icon className="h-4 w-4" />
                 </div>
-              )
-            )}
+                <h3 className="font-black text-sm mb-0.5">
+                  {t(`copy.tourismPage.culture.${key}.title`)}
+                </h3>
+                <p className="text-xs font-semibold opacity-70 mb-2 leading-relaxed">
+                  {t(`copy.tourismPage.culture.${key}.subtitle`)}
+                </p>
+                <p className="text-xs leading-relaxed opacity-80">
+                  {t(`copy.tourismPage.culture.${key}.body`)}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -316,6 +301,7 @@ function TourismIndex() {
 // ── Category Page ─────────────────────────────────────────────────────────────
 
 function TourismCategory() {
+  const { t } = useTranslation('common');
   const { category } = useParams<{ category: string }>();
   const [search, setSearch] = useState('');
   const gridRef = useScrollReveal<HTMLDivElement>();
@@ -343,12 +329,12 @@ function TourismCategory() {
     return (
       <main className="grow flex items-center justify-center py-20">
         <div className="text-center">
-          <p className="text-gray-500 mb-4">Category not found.</p>
+          <p className="text-gray-500 mb-4">{t('copy.tourismPage.notFound')}</p>
           <Link
             to="/tourism"
             className="text-sm font-semibold text-primary-700 hover:text-primary-800"
           >
-            View all tourism categories
+            {t('copy.tourismPage.viewAllCategories')}
           </Link>
         </div>
       </main>
@@ -358,7 +344,7 @@ function TourismCategory() {
   return (
     <>
       <SEO
-        title={`${cat.label} — Tourism`}
+        title={`${t(`copy.tourismPage.categories.${cat.id}`, cat.label)} — ${t('copy.tourismPage.title')}`}
         description={`${cat.label} listings in Tanay, Rizal. Official 2026 tourism establishments.`}
         keywords={`Tanay ${cat.label.toLowerCase()}, Rizal tourism, ${cat.id}`}
       />
@@ -369,18 +355,18 @@ function TourismCategory() {
             {/* Breadcrumb */}
             <nav className="flex items-center gap-2 text-sm text-gray-500 mb-6">
               <Link to="/" className="hover:text-primary-700 transition-colors">
-                Home
+                {t('copy.common.home')}
               </Link>
               <ChevronRight className="h-3.5 w-3.5" />
               <Link
                 to="/tourism"
                 className="hover:text-primary-700 transition-colors"
               >
-                Tourism
+                {t('copy.tourismPage.title')}
               </Link>
               <ChevronRight className="h-3.5 w-3.5" />
               <span className="font-semibold text-primary-700">
-                {cat.label}
+                {t(`copy.tourismPage.categories.${cat.id}`, cat.label)}
               </span>
             </nav>
 
@@ -388,17 +374,22 @@ function TourismCategory() {
               <IconComp className="h-6 w-6" />
             </div>
             <h1 className="text-4xl font-black text-gray-900 mb-2">
-              {cat.label}
+              {t(`copy.tourismPage.categories.${cat.id}`, cat.label)}
             </h1>
             <div className="flex items-center gap-2 mt-1">
               <span
                 className={`text-xs font-bold px-2 py-0.5 rounded-full ${colors.pill}`}
               >
-                {cat.label}
+                {t(`copy.tourismPage.categories.${cat.id}`, cat.label)}
               </span>
               <span className="text-gray-400 text-sm">
-                {filtered.length} establishment
-                {filtered.length !== 1 ? 's' : ''} · Tanay, Rizal 2026
+                {t(
+                  filtered.length === 1
+                    ? 'copy.tourismPage.establishmentOne'
+                    : 'copy.tourismPage.establishmentMany',
+                  { count: filtered.length }
+                )}{' '}
+                · Tanay, Rizal 2026
               </span>
             </div>
           </div>
@@ -413,7 +404,12 @@ function TourismCategory() {
                 type="text"
                 value={search}
                 onChange={e => setSearch(e.target.value)}
-                placeholder={`Search ${cat.label.toLowerCase()}...`}
+                placeholder={t('copy.tourismPage.searchPlaceholder', {
+                  category: t(
+                    `copy.tourismPage.categories.${cat.id}`,
+                    cat.label
+                  ).toLowerCase(),
+                })}
                 className="w-full border border-gray-200 rounded-lg pl-9 pr-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent"
               />
             </div>
@@ -426,8 +422,12 @@ function TourismCategory() {
             {filtered.length === 0 ? (
               <div className="text-center py-20 text-gray-400">
                 <MapPin className="h-10 w-10 mx-auto mb-3 opacity-40" />
-                <p className="font-semibold">No results found.</p>
-                <p className="text-sm mt-1">Try a different search term.</p>
+                <p className="font-semibold">
+                  {t('copy.tourismPage.noResults')}
+                </p>
+                <p className="text-sm mt-1">
+                  {t('copy.tourismPage.noResultsHint')}
+                </p>
               </div>
             ) : (
               <div
@@ -456,7 +456,7 @@ function TourismCategory() {
               className="inline-flex items-center gap-2 text-sm font-semibold text-blue-600 hover:text-blue-800 transition-colors"
             >
               <Facebook className="h-4 w-4" />
-              Contact Tourism Office
+              {t('copy.tourismPage.contactOffice')}
             </a>
           </div>
         </div>
@@ -476,6 +476,8 @@ function EstablishmentCard({
   cat: Category;
   colors: (typeof CATEGORY_COLORS)[string];
 }) {
+  const { t } = useTranslation('common');
+
   return (
     <div className="bg-white rounded-xl border border-gray-100 shadow-sm hover:shadow-md hover:border-primary-200 transition-all duration-200 overflow-hidden flex flex-col">
       {/* Thumbnail */}
@@ -504,7 +506,7 @@ function EstablishmentCard({
           <span
             className={`inline-block text-xs font-semibold px-2 py-0.5 rounded-full mb-2 ${colors.pill}`}
           >
-            {cat.label}
+            {t(`copy.tourismPage.categories.${cat.id}`, cat.label)}
           </span>
           <h3 className="font-black text-sm leading-snug text-gray-900">
             {item.name}
@@ -563,7 +565,7 @@ function EstablishmentCard({
               className="flex items-center gap-2 text-xs text-blue-600 hover:text-blue-800 font-semibold transition-colors"
             >
               <Facebook className="h-3.5 w-3.5 shrink-0" />
-              Facebook Page
+              {t('copy.tourismPage.facebookPage')}
               <ExternalLink className="h-3 w-3 opacity-60" />
             </a>
           )}
@@ -575,7 +577,7 @@ function EstablishmentCard({
               className="flex items-center gap-2 text-xs text-primary-600 hover:text-primary-800 font-semibold transition-colors"
             >
               <Globe className="h-3.5 w-3.5 shrink-0" />
-              Visit Website
+              {t('copy.tourismPage.visitWebsite')}
               <ExternalLink className="h-3 w-3 opacity-60" />
             </a>
           )}

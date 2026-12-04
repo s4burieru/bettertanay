@@ -21,12 +21,21 @@ i18n
       escapeValue: false,
     },
 
-    lng: 'en',
+    // Do not force a language here. Let the detector use the saved
+    // preference (localStorage) before falling back to the browser
+    // language and, finally, `fallbackLng`.
 
     detection: {
       order: ['localStorage', 'navigator', 'htmlTag'],
       caches: ['localStorage'],
     },
   });
+
+const syncDocumentLanguage = (language: string) => {
+  document.documentElement.lang = language.split('-')[0];
+};
+
+syncDocumentLanguage(i18n.language || 'en');
+i18n.on('languageChanged', syncDocumentLanguage);
 
 export default i18n;

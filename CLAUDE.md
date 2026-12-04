@@ -71,7 +71,9 @@ Example: `{MAYOR}` in the markdown is replaced with the `MAYOR` value from `exec
 - Language detection order: `localStorage` → `navigator` → `htmlTag`
 - Fallback language: `en`
 - Supported languages are defined in `src/types/index.ts` (`LanguageType`)
-- Currently only `public/locales/en/common.json` exists
+- `public/locales/en/common.json` and `public/locales/fil/common.json` are loaded; `fil` uses `fallbackLng: 'en'` for any missing key
+- A saved language in `localStorage` (`i18nextLng`) takes precedence over browser detection; the active language is reflected in `<html lang>`
+- Only UI **copywriting** is translated. Information/data (proper nouns, office names, addresses, figures, and all YAML/Markdown/JSON content under `content/` and `src/data/`) stays in English
 
 ### Environment Variables
 

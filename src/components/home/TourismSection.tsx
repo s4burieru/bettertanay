@@ -17,42 +17,43 @@ import {
 import { useScrollReveal } from '../../hooks/useScrollReveal';
 import { Heading } from '../ui/Heading';
 import { Text } from '../ui/Text';
+import { useTranslation } from 'react-i18next';
 import establishmentsData from '../../../content/tourism/establishments.json';
 
 const CATEGORY_NAV = [
   {
     id: 'heritage',
-    label: 'Heritage & History',
+    labelKey: 'copy.tourismPage.categories.heritage',
     icon: Landmark,
     pill: 'bg-amber-100 text-amber-700',
   },
   {
     id: 'nature',
-    label: 'Nature & Waterfalls',
+    labelKey: 'copy.tourismPage.categories.nature',
     icon: Waves,
     pill: 'bg-blue-100 text-blue-700',
   },
   {
     id: 'farms',
-    label: 'Farms & Agri-Tour',
+    labelKey: 'copy.tourismPage.categories.farms',
     icon: Tractor,
     pill: 'bg-green-100 text-green-700',
   },
   {
     id: 'stay',
-    label: 'Camping & Staycation',
+    labelKey: 'copy.tourismPage.categories.stay',
     icon: BedDouble,
     pill: 'bg-purple-100 text-purple-700',
   },
   {
     id: 'restaurants',
-    label: 'Cafés & Dining',
+    labelKey: 'copy.tourismPage.categories.restaurants',
     icon: Utensils,
     pill: 'bg-orange-100 text-orange-700',
   },
   {
     id: 'adventure',
-    label: 'Adventure & Eco',
+    labelKey: 'copy.tourismPage.categories.adventure',
     icon: Zap,
     pill: 'bg-red-100 text-red-700',
   },
@@ -62,8 +63,8 @@ const HIGHLIGHTS = [
   {
     icon: Church,
     title: 'Tanay Church (San Ildefonso de Toledo Parish Church)',
-    desc: 'Built in 1773, this centuries-old church is known for its Baroque architecture and historical significance in Tanay.',
-    tag: 'Heritage',
+    descKey: 'copy.tourismSection.highlights.tanayChurch',
+    tagKey: 'copy.tourismSection.tags.heritage',
     tagColor: 'bg-amber-100 text-amber-700',
     href: '/tourism/heritage',
     image: '/establishment-images/san-ildefonso.jpg',
@@ -71,8 +72,8 @@ const HIGHLIGHTS = [
   {
     icon: Building,
     title: 'Regina RICA',
-    desc: 'A well-known pilgrimage destination featuring a giant statue of the Blessed Virgin Mary, retreat facilities, and scenic mountain views.',
-    tag: 'Heritage',
+    descKey: 'copy.tourismSection.highlights.reginaRica',
+    tagKey: 'copy.tourismSection.tags.heritage',
     tagColor: 'bg-amber-100 text-amber-700',
     href: '/tourism/heritage',
     image: '/establishment-images/regina-rica.jpg',
@@ -80,8 +81,8 @@ const HIGHLIGHTS = [
   {
     icon: Droplets,
     title: 'Daranak Falls',
-    desc: 'One of Tanay’s most famous natural attractions, featuring cool waters surrounded by lush forests and rock formations.',
-    tag: 'Nature',
+    descKey: 'copy.tourismSection.highlights.daranakFalls',
+    tagKey: 'copy.tourismSection.tags.nature',
     tagColor: 'bg-blue-100 text-blue-700',
     href: '/tourism/nature',
     image: '/establishment-images/daranak-falls.jpg',
@@ -89,8 +90,8 @@ const HIGHLIGHTS = [
   {
     icon: Leaf,
     title: 'Calinawan Cave',
-    desc: 'A historic cave system believed to have served as a hideout during wartime and now popular for guided exploration.',
-    tag: 'Adventure',
+    descKey: 'copy.tourismSection.highlights.calinawanCave',
+    tagKey: 'copy.tourismSection.tags.adventure',
     tagColor: 'bg-green-100 text-green-700',
     href: '/tourism/adventure',
     image: '/establishment-images/calinawan-cave.jpg',
@@ -98,6 +99,7 @@ const HIGHLIGHTS = [
 ];
 
 export default function TourismSection() {
+  const { t } = useTranslation('common');
   const headingRef = useScrollReveal<HTMLDivElement>();
   const highlightRef = useScrollReveal<HTMLDivElement>();
   const navRef = useScrollReveal<HTMLDivElement>();
@@ -114,17 +116,17 @@ export default function TourismSection() {
         >
           <div className="flex-1">
             <Heading level={4} className="font-black mb-0">
-              Discover Tanay
+              {t('copy.tourismSection.title')}
             </Heading>
             <Text className="text-gray-600">
-              The Home of Adventure and Nature and Experience &#x28;HANE&#x29;.
+              {t('copy.tourismSection.subtitle')}
             </Text>
           </div>
           <Link
             to="/tourism"
             className="shrink-0 inline-flex items-center gap-1.5 text-sm font-bold text-primary-700 hover:text-primary-900 transition-colors"
           >
-            View All Tourism
+            {t('copy.tourismSection.viewAll')}
             <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
@@ -152,7 +154,7 @@ export default function TourismSection() {
                 <span
                   className={`absolute top-3 left-3 inline-block text-xs font-semibold px-2 py-0.5 rounded-full shadow-sm ${h.tagColor}`}
                 >
-                  {h.tag}
+                  {t(h.tagKey)}
                 </span>
                 <div className="absolute bottom-3 left-3 bg-white/90 backdrop-blur-sm text-primary-700 w-8 h-8 rounded-lg flex items-center justify-center shadow-sm">
                   <h.icon className="h-4 w-4" />
@@ -165,10 +167,11 @@ export default function TourismSection() {
                   {h.title}
                 </h3>
                 <p className="text-xs text-gray-500 leading-relaxed flex-1 line-clamp-3">
-                  {h.desc}
+                  {t(h.descKey)}
                 </p>
                 <span className="inline-flex items-center gap-1 text-xs font-bold text-primary-600 group-hover:text-primary-800 transition-colors mt-1">
-                  Explore <ChevronRight className="h-3.5 w-3.5" />
+                  {t('copy.tourismSection.explore')}{' '}
+                  <ChevronRight className="h-3.5 w-3.5" />
                 </span>
               </div>
             </Link>
@@ -178,10 +181,10 @@ export default function TourismSection() {
         {/* Category navigation row */}
         <div ref={navRef} className="reveal">
           <p className="text-xs font-bold text-gray-600 uppercase tracking-widest mb-3">
-            Browse by category
+            {t('copy.tourismSection.browseByCategory')}
           </p>
           <div className="flex flex-wrap gap-2">
-            {CATEGORY_NAV.map(({ id, label, icon: Icon, pill }) => {
+            {CATEGORY_NAV.map(({ id, labelKey, icon: Icon, pill }) => {
               const count = establishmentsData.establishments.filter(
                 e => e.category === id
               ).length;
@@ -195,7 +198,7 @@ export default function TourismSection() {
                     <Icon className="h-3.5 w-3.5" />
                   </div>
                   <span className="text-sm font-semibold text-gray-800">
-                    {label}
+                    {t(labelKey)}
                   </span>
                   <span
                     className={`text-xs font-bold px-1.5 py-0.5 rounded-full ${pill}`}
@@ -210,7 +213,7 @@ export default function TourismSection() {
               className="inline-flex items-center gap-2 bg-primary-700 hover:bg-primary-800 text-white rounded-lg px-4 py-2.5 text-sm font-bold transition-colors"
             >
               <MapPin className="h-3.5 w-3.5" />
-              All {total}
+              {t('copy.tourismSection.all', { count: total })}
               <ChevronRight className="h-3.5 w-3.5" />
             </Link>
           </div>

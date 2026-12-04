@@ -78,7 +78,7 @@ export default function ServicesSection({
                 )}
               </p>
               <span className="inline-block text-xs font-semibold px-2 py-0.5 rounded-full bg-primary-50 text-primary-700">
-                Services
+                {t('copy.servicesSection.badge')}
               </span>
             </Link>
           ))}

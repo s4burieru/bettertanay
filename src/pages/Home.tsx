@@ -8,13 +8,16 @@ import LeadershipSection from '../components/home/LeadershipSection';
 import ContactSection from '../components/home/ContactSection';
 import TourismSection from '../components/home/TourismSection';
 import SEO from '../components/seo/SEO';
+import { useTranslation } from 'react-i18next';
 
 const Home: React.FC = () => {
+  const { t } = useTranslation('common');
+
   return (
     <>
       <SEO
-        title="Home"
-        description="Official community portal of the Municipality of Tanay, Rizal. Access local government information, public services, tourism destinations, barangays, and community resources."
+        title={t('copy.home.seoTitle')}
+        description={t('copy.home.seoDescription')}
         keywords="Tanay Rizal, Tanay, local government, LGU Tanay, municipal services, tourism Tanay, Rizal province, public information"
       />
       <main className="grow">

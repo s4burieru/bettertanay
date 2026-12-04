@@ -15,8 +15,10 @@ import SEO from '../components/seo/SEO';
 import { Card, CardContent } from '@bettergov/kapwa/card';
 import { Banner } from '@bettergov/kapwa/banner';
 import { useState, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 
 const Services: React.FC = () => {
+  const { t } = useTranslation('common');
   const { category } = useParams();
   const [categoryIndex, setCategoryIndex] = useState<CategoryIndex>({
     layout: 'list',
@@ -48,13 +50,17 @@ const Services: React.FC = () => {
     return (
       <>
         <SEO
-          title="Services"
-          description={`All services provided by the ${import.meta.env.VITE_GOVERNMENT_NAME} government. Find what you need for citizenship, business, education, and more.`}
+          title={t('copy.servicesPage.seoTitle')}
+          description={t('copy.servicesPage.seoDescription', {
+            government: import.meta.env.VITE_GOVERNMENT_NAME,
+          })}
           keywords="government services, public services, local government, civic services"
         />
         <ServicesSection
-          title={`All local government services`}
-          description={`All services provided by the ${import.meta.env.VITE_GOVERNMENT_NAME} government. Find what you need for citizenship, business, education, and more.`}
+          title={t('copy.servicesPage.allServices')}
+          description={t('copy.servicesPage.seoDescription', {
+            government: import.meta.env.VITE_GOVERNMENT_NAME,
+          })}
         />
       </>
     );
@@ -65,8 +71,8 @@ const Services: React.FC = () => {
         <Breadcrumbs className="mb-8" />
         <Banner
           type="error"
-          title="Category not found"
-          description="The category you are looking for does not exist."
+          title={t('copy.common.categoryNotFound')}
+          description={t('copy.common.categoryNotFoundDesc')}
           icon
         />
       </Section>
@@ -88,7 +94,7 @@ const Services: React.FC = () => {
 
         {loading ? (
           <div className="flex justify-center items-center p-8">
-            <Text>Loading services...</Text>
+            <Text>{t('copy.servicesPage.loading')}</Text>
           </div>
         ) : (
           <>

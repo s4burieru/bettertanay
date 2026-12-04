@@ -1,4 +1,10 @@
 import { Helmet } from 'react-helmet-async';
+import { useTranslation } from 'react-i18next';
+
+const OG_LOCALES: Record<string, string> = {
+  en: 'en_US',
+  fil: 'fil_PH',
+};
 
 interface SEOProps {
   title?: string;
@@ -19,10 +25,12 @@ export default function SEO({
   type = 'website',
   siteName = import.meta.env.VITE_GOVERNMENT_NAME || 'Local Government Website',
 }: SEOProps) {
-  const defaultTitle = `${siteName} - Official Government Website`;
+  const { t, i18n } = useTranslation('common');
+  const language = i18n.language.split('-')[0];
+  const defaultTitle = t('copy.seo.defaultTitle', { siteName });
   const defaultDescription =
     import.meta.env.VITE_SITE_DESCRIPTION ||
-    `Official website of ${siteName}. Access government services, information, and resources.`;
+    t('copy.seo.defaultDescription', { siteName });
   const defaultKeywords =
     import.meta.env.VITE_SITE_KEYWORDS ||
     'government, local government, services, public services, civic services';
@@ -43,7 +51,10 @@ export default function SEO({
       <meta name="keywords" content={fullKeywords} />
       <meta name="author" content={siteName} />
       <meta name="robots" content="index, follow" />
-      <meta name="language" content="English" />
+      <meta
+        name="language"
+        content={language === 'fil' ? 'Filipino' : 'English'}
+      />
       <meta name="revisit-after" content="7 days" />
 
       {/* Open Graph / Facebook */}
@@ -53,7 +64,7 @@ export default function SEO({
       <meta property="og:description" content={fullDescription} />
       <meta property="og:image" content={fullImage} />
       <meta property="og:site_name" content={siteName} />
-      <meta property="og:locale" content="en_US" />
+      <meta property="og:locale" content={OG_LOCALES[language] ?? 'en_US'} />
 
       {/* Twitter */}
       <meta property="twitter:card" content="summary_large_image" />

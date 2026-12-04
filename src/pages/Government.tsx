@@ -23,6 +23,7 @@ import Breadcrumbs from '../components/ui/Breadcrumbs';
 import { Card, CardContent } from '@bettergov/kapwa/card';
 import { Banner } from '@bettergov/kapwa/banner';
 import { useState, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 
 interface Official {
   name: string;
@@ -382,7 +383,7 @@ const BARANGAYS: Barangay[] = [
   },
   {
     name: 'Tabing Ilog (Poblacion)',
-    captain: 'Kap. EDMON F. CATAMBAY',
+    captain: 'Kap. Edmon F. Catambay',
     contact: '82526299',
   },
   {
@@ -408,6 +409,7 @@ const BARANGAYS: Barangay[] = [
 ];
 
 const Government: React.FC = () => {
+  const { t } = useTranslation('common');
   const { category } = useParams();
   const location = useLocation();
   const [categoryIndex, setCategoryIndex] = useState<CategoryIndex>({
@@ -456,8 +458,8 @@ const Government: React.FC = () => {
           <Breadcrumbs className="mb-8" />
           <Banner
             type="error"
-            title="Category not found"
-            description="The category you are looking for does not exist."
+            title={t('copy.common.categoryNotFound')}
+            description={t('copy.common.categoryNotFoundDesc')}
             icon
           />
         </Section>
@@ -479,7 +481,7 @@ const Government: React.FC = () => {
 
           {loading ? (
             <div className="flex justify-center items-center p-8">
-              <Text>Loading officials...</Text>
+              <Text>{t('copy.governmentPage.loading')}</Text>
             </div>
           ) : (
             <>
@@ -556,8 +558,10 @@ const Government: React.FC = () => {
   return (
     <>
       <SEO
-        title="Government"
-        description={`Government departments and offices of the ${import.meta.env.VITE_GOVERNMENT_NAME} government. Find information about local government structure and services.`}
+        title={t('copy.governmentPage.seoTitle')}
+        description={t('copy.governmentPage.seoDescription', {
+          government: import.meta.env.VITE_GOVERNMENT_NAME,
+        })}
         keywords="government, departments, offices, local government, civic services, executive, sangguniang bayan"
       />
       <main className="grow">
@@ -578,13 +582,14 @@ const Government: React.FC = () => {
             >
               <Building2 className="h-5 w-5 text-blue-100" />
               <span className="text-blue-100 text-xs font-medium uppercase tracking-widest">
-                Structure & Officials
+                {t('copy.governmentPage.eyebrow')}
               </span>
             </div>
-            <h1 className="text-4xl sm:text-5xl font-black mb-3">Government</h1>
+            <h1 className="text-4xl sm:text-5xl font-black mb-3">
+              {t('copy.governmentPage.title')}
+            </h1>
             <p className="text-blue-100 text-lg max-w-xl mx-auto">
-              Meet the leadership and offices serving Tanay, Rizal, including
-              elected officials and municipal departments.
+              {t('copy.governmentPage.subtitle')}
             </p>
           </div>
         </div>
@@ -599,10 +604,10 @@ const Government: React.FC = () => {
                   <LucideIcons.Crown className="h-8 w-8 text-primary-700 shrink-0 mt-1" />
                   <div className="flex-1">
                     <h2 className="text-xl font-black text-gray-900 mb-2">
-                      Executive Branch
+                      {t('copy.governmentPage.executiveTitle')}
                     </h2>
                     <p className="text-sm text-gray-500">
-                      The executive officials leading Tanay's governance
+                      {t('copy.governmentPage.executiveDesc')}
                     </p>
                   </div>
                 </div>
@@ -654,7 +659,7 @@ const Government: React.FC = () => {
                           <Link
                             to="/government"
                             className="text-primary-400 hover:text-primary-700 transition-colors"
-                            aria-label="View profile"
+                            aria-label={t('copy.common.viewProfile')}
                           >
                             <ExternalLink className="h-4 w-4" />
                           </Link>
@@ -675,10 +680,10 @@ const Government: React.FC = () => {
               <Users className="h-8 w-8 text-primary-700 shrink-0 mt-1" />
               <div className="flex-1">
                 <h2 className="text-xl font-black text-gray-900 mb-2">
-                  Sangguniang Bayan Members
+                  {t('copy.governmentPage.sbTitle')}
                 </h2>
                 <p className="text-sm text-gray-500">
-                  Municipal Councilors serving the people of Tanay
+                  {t('copy.governmentPage.sbDesc')}
                 </p>
               </div>
             </div>
@@ -726,10 +731,10 @@ const Government: React.FC = () => {
                   <Briefcase className="h-8 w-8 text-primary-700 shrink-0 mt-1" />
                   <div className="flex-1">
                     <h2 className="text-xl font-black text-gray-900 mb-2">
-                      Department Heads & Key Offices
+                      {t('copy.governmentPage.departmentsTitle')}
                     </h2>
                     <p className="text-sm text-gray-500">
-                      Municipal offices providing services to citizens
+                      {t('copy.governmentPage.departmentsDesc')}
                     </p>
                   </div>
                 </div>
@@ -811,10 +816,10 @@ const Government: React.FC = () => {
                 <MapPin className="h-8 w-8 text-primary-700 shrink-0 mt-1" />
                 <div className="flex-1">
                   <h2 className="text-xl font-black text-gray-900 mb-2">
-                    Barangays of Tanay
+                    {t('copy.governmentPage.barangaysTitle')}
                   </h2>
                   <p className="text-sm text-gray-500">
-                    20 Barangays serving our community
+                    {t('copy.governmentPage.barangaysDesc')}
                   </p>
                 </div>
               </div>
@@ -857,7 +862,7 @@ const Government: React.FC = () => {
                           </a>
                         ) : (
                           <div className="flex items-center gap-2 text-xs text-gray-400">
-                            <span>No contact source available</span>
+                            <span>{t('copy.governmentPage.noContact')}</span>
                           </div>
                         )}
                       </div>

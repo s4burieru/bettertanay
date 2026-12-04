@@ -274,7 +274,7 @@ const Navbar: React.FC = () => {
         <div className="flex items-center px-6 py-2.5 min-w-max mx-auto gap-1">
           <Phone className="h-3.5 w-3.5 mr-3 shrink-0 opacity-90" />
           <span className="text-xs font-bold uppercase tracking-wide opacity-80 mr-3">
-            Tanay Emergency Hotlines
+            {t('emergencyHotlines.title')}
           </span>
           {HOTLINES.map((h, i) => (
             <React.Fragment key={h.labelKey}>
@@ -363,7 +363,9 @@ const Navbar: React.FC = () => {
                                 rel="noopener noreferrer"
                                 className="block px-4 py-2 text-sm text-gray-700 hover:bg-primary-50 hover:text-primary-700 transition-colors"
                               >
-                                {child.label}
+                                {child.translationKey
+                                  ? t(child.translationKey, child.label)
+                                  : child.label}
                               </a>
                             ) : (
                               <Link
@@ -371,7 +373,9 @@ const Navbar: React.FC = () => {
                                 to={child.href}
                                 className="block px-4 py-2 text-sm text-gray-700 hover:bg-primary-50 hover:text-primary-700 transition-colors"
                               >
-                                {child.label}
+                                {child.translationKey
+                                  ? t(child.translationKey, child.label)
+                                  : child.label}
                               </Link>
                             )
                           )}
@@ -406,7 +410,11 @@ const Navbar: React.FC = () => {
                     key={lang}
                     type="button"
                     onClick={() => changeLanguage(lang)}
-                    aria-label={`Switch to ${lang === 'en' ? 'English' : 'Filipino'}`}
+                    aria-label={
+                      lang === 'en'
+                        ? t('copy.common.switchToEnglish')
+                        : t('copy.common.switchToFilipino')
+                    }
                     className={`px-3 py-1.5 text-xs font-bold uppercase transition-colors ${
                       i18n.language === lang
                         ? 'bg-primary-700 text-white'
@@ -435,7 +443,7 @@ const Navbar: React.FC = () => {
                   }
                 }}
                 className="lg:hidden p-2 rounded-md text-gray-700 hover:bg-gray-100 transition-colors"
-                aria-label="Toggle navigation"
+                aria-label={t('copy.common.toggleNavigation')}
                 aria-expanded={mobileMenuOpen}
               >
                 {mobileMenuOpen ? (
@@ -489,7 +497,9 @@ const Navbar: React.FC = () => {
                                 rel="noopener noreferrer"
                                 className="block px-3 py-2 text-sm text-gray-600 hover:text-primary-700 hover:bg-primary-50 rounded-md"
                               >
-                                {child.label}
+                                {child.translationKey
+                                  ? t(child.translationKey, child.label)
+                                  : child.label}
                               </a>
                             ) : (
                               <Link
@@ -497,7 +507,9 @@ const Navbar: React.FC = () => {
                                 to={child.href}
                                 className="block px-3 py-2 text-sm text-gray-600 hover:text-primary-700 hover:bg-primary-50 rounded-md"
                               >
-                                {child.label}
+                                {child.translationKey
+                                  ? t(child.translationKey, child.label)
+                                  : child.label}
                               </Link>
                             )
                           )}
@@ -530,7 +542,11 @@ const Navbar: React.FC = () => {
                     key={lang}
                     type="button"
                     onClick={() => changeLanguage(lang)}
-                    aria-label={`Switch to ${lang === 'en' ? 'English' : 'Filipino'}`}
+                    aria-label={
+                      lang === 'en'
+                        ? t('copy.common.switchToEnglish')
+                        : t('copy.common.switchToFilipino')
+                    }
                     className={`px-4 py-1.5 text-xs font-bold uppercase rounded border transition-colors ${
                       i18n.language === lang
                         ? 'bg-primary-700 text-white border-primary-700'

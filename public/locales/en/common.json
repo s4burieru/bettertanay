@@ -71,14 +71,46 @@
     "viewAll": "View All Services",
     "viewAllCategory": "View All",
     "categories": {
-      "health-services": { "name": "Health Services" },
-      "education": { "name": "Education" },
-      "business": { "name": "Business" },
-      "social-welfare": { "name": "Social Welfare" },
-      "garbage-waste-disposal": { "name": "Waste" },
-      "environment": { "name": "Environment" },
-      "housing-land-use": { "name": "Housing" },
-      "disaster-preparedness": { "name": "Disaster" }
+      "health-services": {
+        "name": "Health Services",
+        "description": "Where to go for free check-ups, vaccines, and medicines, which hospitals are available, and details on health programs in your area."
+      },
+      "education": {
+        "name": "Education",
+        "description": "Where to enroll kids in daycare or preschool, how to apply for scholarships, and what education support your LGU offers."
+      },
+      "business": {
+        "name": "Business and Livelihood",
+        "description": "What permits and clearances you need, where to pay taxes or renew permits, and what livelihood or trade opportunities are offered."
+      },
+      "social-welfare": {
+        "name": "Social Welfare",
+        "description": "What assistance is available for seniors, PWDs, solo parents, and indigent families, plus details on relief goods, and livelihood aid."
+      },
+      "agriculture-fisheries": {
+        "name": "Agriculture & Fisheries",
+        "description": "What farm or fishing support is available, including seeds, fertilizers, veterinary care, and where to join training or borrow equipment."
+      },
+      "infrastructure-public-works": {
+        "name": "Infrastructure & Public Works",
+        "description": "How to report damaged roads or drainage, where to request water supply, and how to access public facilities and markets."
+      },
+      "garbage-waste-disposal": {
+        "name": "Garbage and Waste Disposal",
+        "description": "Garbage collection schedules, waste disposal guidelines, and how to properly dispose of different types of waste."
+      },
+      "environment": {
+        "name": "Environment",
+        "description": "Clean-up or tree planting activities, environmental protection rules, and conservation programs."
+      },
+      "disaster-preparedness": {
+        "name": "Disaster Preparedness",
+        "description": "Disaster preparedness plans, emergency response information, and evacuation procedures."
+      },
+      "housing-land-use": {
+        "name": "Housing & Land Use",
+        "description": "How to apply for housing projects, what zoning and building permits are needed, and where relocation sites are available."
+      }
     }
   },
   "governmentActivity": {
@@ -212,13 +244,19 @@
     "buildCostLabel": "Cost to Build the Site =",
     "volunteer": "Volunteer with us",
     "contribute": "Contribute code with us",
-    "copyright": "© 2026 BetterTanay.org  MIT | CC BY 4.0  All public information sourced from official government portals.",
+    "copyright": "BetterTanay.org  MIT | CC BY 4.0  All public information sourced from official government portals.",
     "attribution": "All public information sourced from official government portals.",
     "builtBy": "Built by"
   },
   "navbar": {
+    "home": "Home",
     "government": "Government",
     "services": "Services",
+    "transparency": "Transparency",
+    "statistics": "Statistics",
+    "tourism": "Tourism",
+    "contact": "Contact",
+    "legislative": "Legislative (Municipal Council)",
     "hotlines": "Hotlines",
     "holidays": "Holidays"
   },
@@ -234,5 +272,299 @@
     "or": "or",
     "joinDiscord": "Join Discord",
     "features": "🚀 Infrastructure • 💡 Mentorship • 🤝 Community • 🏢 Office Space"
+  },
+  "copy": {
+    "home": {
+      "seoTitle": "Home",
+      "seoDescription": "Official community portal of the Municipality of Tanay, Rizal. Access local government information, public services, tourism destinations, barangays, and community resources."
+    },
+    "common": {
+      "loading": "Loading...",
+      "categoryNotFound": "Category not found",
+      "categoryNotFoundDesc": "The category you are looking for does not exist.",
+      "home": "Home",
+      "breadcrumb": "Breadcrumb",
+      "viewProfile": "View profile",
+      "switchToEnglish": "Switch to English",
+      "switchToFilipino": "Switch to Filipino",
+      "toggleNavigation": "Toggle navigation"
+    },
+    "servicesPage": {
+      "seoTitle": "Services",
+      "seoDescription": "All services provided by the {{government}} government. Find what you need for citizenship, business, education, and more.",
+      "allServices": "All local government services",
+      "loading": "Loading services..."
+    },
+    "servicesSection": {
+      "badge": "Services"
+    },
+    "governmentPage": {
+      "seoTitle": "Government",
+      "seoDescription": "Government departments and offices of the {{government}} government. Find information about local government structure and services.",
+      "eyebrow": "Structure & Officials",
+      "title": "Government",
+      "subtitle": "Meet the leadership and offices serving Tanay, Rizal, including elected officials and municipal departments.",
+      "executiveTitle": "Executive Branch",
+      "executiveDesc": "The executive officials leading Tanay's governance",
+      "sbTitle": "Sangguniang Bayan Members",
+      "sbDesc": "Municipal Councilors serving the people of Tanay",
+      "departmentsTitle": "Department Heads & Key Offices",
+      "departmentsDesc": "Municipal offices providing services to citizens",
+      "barangaysTitle": "Barangays of Tanay",
+      "barangaysDesc": "20 Barangays serving our community",
+      "noContact": "No contact source available",
+      "loading": "Loading officials..."
+    },
+    "statisticsPage": {
+      "seoTitle": "Statistics",
+      "seoDescription": "Key statistics and demographic data for the Municipality of Tanay, Rizal.",
+      "eyebrow": "Municipality of Tanay",
+      "title": "Statistics",
+      "subtitle": "Key figures and competitiveness data for Tanay, Rizal based on official government sources.",
+      "municipalProfile": "Municipal Profile",
+      "cmciTitle": "DTI CMCI 2024 — 5 Pillars",
+      "fullProfile": "Full Profile",
+      "calloutTitle": "Rizal Province ranked as the Most Competitive Province in the Philippines.",
+      "calloutDesc": "Based on the 2024 DTI Cities and Municipalities Competitiveness Index (CMCI), Rizal ranked 1st nationwide in overall provincial competitiveness.",
+      "score": "Score: {{score}}",
+      "rank": "rank",
+      "barangaysTitle": "20 Barangays of Tanay, Rizal",
+      "barangaysDesc": "Population figures from the 2020 Philippine Statistics Authority (PSA) Census",
+      "dataSourcesTitle": "Data Sources & Resources",
+      "stats": {
+        "population": { "label": "Population", "desc": "2020 PSA Census data" },
+        "barangays": { "label": "Barangays", "desc": "Political subdivisions" },
+        "area": { "label": "Total Land Area", "desc": "Municipal land area" },
+        "classification": {
+          "label": "Income Classification",
+          "desc": "Municipal income class"
+        },
+        "growth": {
+          "label": "Annual Growth Rate",
+          "desc": "2015–2020 census period"
+        },
+        "voters": { "label": "Registered Voters", "desc": "2019 COMELEC data" },
+        "elevation": { "label": "Elevation", "desc": "Above sea level" },
+        "cmciRank": {
+          "label": "CMCI Overall Rank",
+          "desc": "2024 CMCI municipal ranking"
+        }
+      },
+      "pillars": {
+        "economicDynamism": "Economic Dynamism",
+        "governmentEfficiency": "Government Efficiency",
+        "infrastructure": "Infrastructure",
+        "resiliency": "Resiliency",
+        "innovation": "Innovation"
+      },
+      "resourceDescs": {
+        "psa": "Census & population data",
+        "philatlas": "Geographic & demographic data",
+        "dti": "City/municipality competitiveness index",
+        "openData": "Government open datasets",
+        "blgf": "Bureau of Local Government Finance"
+      }
+    },
+    "transparencyPage": {
+      "seoTitle": "Transparency",
+      "seoDescription": "Transparency documents, budget reports, and FOI releases for the Municipality of Tanay, Rizal.",
+      "eyebrow": "Open Government",
+      "title": "Transparency",
+      "subtitle": "Public documents, budget disclosures, and accountability reports for the Municipality of Tanay, Rizal.",
+      "commitmentTitle": "Full Disclosure Policy Commitment",
+      "commitmentDesc": "The Municipality of Tanay is committed to the DILG Full Disclosure Policy, making all financial and performance data available to the public in accordance with Republic Act 7160 and Executive Order 2.",
+      "externalTitle": "External Accountability Resources",
+      "externalDescs": {
+        "foi": "File an FOI request",
+        "philgeps": "Government procurement portal",
+        "openData": "Government datasets",
+        "blgf": "Bureau of Local Government Finance",
+        "coa": "Commission on Audit",
+        "dbm": "Department of Budget and Management"
+      }
+    },
+    "tourismPage": {
+      "seoTitle": "Tourism",
+      "seoDescription": "Discover Tanay, Rizal — a gateway to the Sierra Madre featuring breathtaking nature destinations, waterfalls, mountain views, pilgrimage sites, and vibrant eco-cultural tourism experiences.",
+      "title": "Tourism",
+      "tagline": "\"Home of Adventure and Nature Experience\"",
+      "subtitle": "Discover Tanay — known for breathtaking mountain views, historic churches, eco-tourism destinations, waterfalls and rivers, adventure trails, rich cultural heritage, and the vibrant Hane Festival in the heart of Rizal.",
+      "unityBadge": "\"Hane\" — A Symbol of Unity",
+      "gatewayBadge": "Gateway to Rizal's Nature Escapes",
+      "establishmentsBadge": "{{count}} Establishments",
+      "follow": "Follow @TanayTourism",
+      "browseByCategory": "Browse by Category",
+      "listingOne": "{{count}} listing",
+      "listingMany": "{{count}} listings",
+      "cultureEyebrow": "Culture & Identity",
+      "cultureTitle": "What Makes Tanay Unique",
+      "culture": {
+        "identity": {
+          "title": "Historical Identity",
+          "subtitle": "A Town Rooted in Faith and History",
+          "body": "Tanay is known for its deep historical roots, centuries-old traditions, and strong cultural identity. Founded during the Spanish colonial era, the town remains home to preserved heritage landmarks and enduring local customs passed through generations."
+        },
+        "churches": {
+          "title": "Churches & Pilgrimage",
+          "subtitle": "Churches · Monasteries · Spiritual Destinations",
+          "body": "The historic San Ildefonso de Toledo Parish Church stands as one of Rizal’s oldest churches, showcasing remarkable Baroque architecture and religious heritage. Tanay is also home to pilgrimage destinations such as Regina RICA, attracting visitors seeking peace, reflection, and scenic mountain views."
+        },
+        "festivals": {
+          "title": "Festivals & Local Culture",
+          "subtitle": "Hane Festival · Arts · Traditions",
+          "body": "The vibrant Hane Festival celebrates the unity, resilience, and culture of the people of Tanay. Inspired by the local expression “Hane,” meaning agreement or togetherness, the festival features street dancing, cultural performances, local crafts, music, and community celebrations every November."
+        },
+        "nature": {
+          "title": "Nature & Adventure Tourism",
+          "subtitle": "Mountains · Rivers · Waterfalls · Trails",
+          "body": "Known as one of Rizal’s top eco-tourism destinations, Tanay offers breathtaking landscapes and outdoor adventures. Visitors explore destinations such as Daranak Falls, Masungi Georeserve, and the scenic Sierra Madre mountain ranges, famous for hiking, camping, biking, and nature escapes."
+        },
+        "highlands": {
+          "title": "Scenic Highlands & Eco Destinations",
+          "subtitle": "Sea of Clouds · Sierra Madre Views · Nature Escapes",
+          "body": "From mountain viewpoints and riverside retreats to cool highland resorts, Tanay has become a favorite destination for travelers seeking nature, adventure, and relaxation just outside Metro Manila."
+        }
+      },
+      "categoryDescs": {
+        "heritage": "Historical shrines, colonial churches, a community museum, and living craft traditions.",
+        "nature": "Spring-fed pools and private resorts using cold, chemical-free natural water.",
+        "farms": "Agri-eco parks, farmstays, orchards, and farm-to-table experiences.",
+        "stay": "Function halls, glamping cabins, and vacation home rentals.",
+        "restaurants": "Cafés, restaurants, and catering services featuring local Tanay cuisine.",
+        "adventure": "Outdoor adventure parks and eco-nature activities."
+      },
+      "categories": {
+        "heritage": "Heritage & Culture",
+        "nature": "Waterfalls & Rivers",
+        "farms": "Farms & Agri-Tour",
+        "stay": "Camping & Staycation",
+        "restaurants": "Cafés & Dining",
+        "adventure": "Adventure & Eco"
+      },
+      "notFound": "Category not found.",
+      "viewAllCategories": "View all tourism categories",
+      "establishmentOne": "{{count}} establishment",
+      "establishmentMany": "{{count}} establishments",
+      "searchPlaceholder": "Search {{category}}...",
+      "noResults": "No results found.",
+      "noResultsHint": "Try a different search term.",
+      "contactOffice": "Contact Tourism Office",
+      "facebookPage": "Facebook Page",
+      "visitWebsite": "Visit Website"
+    },
+    "tourismSection": {
+      "title": "Discover Tanay",
+      "subtitle": "The Home of Adventure and Nature and Experience (HANE).",
+      "viewAll": "View All Tourism",
+      "explore": "Explore",
+      "browseByCategory": "Browse by category",
+      "all": "All {{count}}",
+      "tags": {
+        "heritage": "Heritage",
+        "nature": "Nature",
+        "adventure": "Adventure"
+      },
+      "highlights": {
+        "tanayChurch": "Built in 1773, this centuries-old church is known for its Baroque architecture and historical significance in Tanay.",
+        "reginaRica": "A well-known pilgrimage destination featuring a giant statue of the Blessed Virgin Mary, retreat facilities, and scenic mountain views.",
+        "daranakFalls": "One of Tanay’s most famous natural attractions, featuring cool waters surrounded by lush forests and rock formations.",
+        "calinawanCave": "A historic cave system believed to have served as a hideout during wartime and now popular for guided exploration."
+      }
+    },
+    "sitemapPage": {
+      "seoTitle": "Sitemap",
+      "seoDescription": "Full sitemap of the Tanay, Rizal community portal — browse all pages, sections, and local information including tourism, governance, barangays, and services.",
+      "title": "Sitemap",
+      "subtitle": "A complete list of all pages and sections available on this portal.",
+      "sections": {
+        "home": "Home",
+        "services": "Services",
+        "government": "Government",
+        "transparency": "Transparency",
+        "statistics": "Statistics",
+        "tourism": "Tourism",
+        "contact": "Contact",
+        "quickLinks": "Quick Links"
+      },
+      "children": {
+        "departments": "Departments & Officials",
+        "legislative": "Legislative (Municipal Council)",
+        "localOfficials": "Local Officials Directory",
+        "fullDisclosure": "Full Disclosure Policy",
+        "transparencyDocs": "Transparency Documents",
+        "reports": "Reports & Statistics",
+        "municipalProfile": "Municipal Profile",
+        "barangayData": "Barangay Data",
+        "heritageSites": "Heritage Sites",
+        "resorts": "Resorts",
+        "farms": "Farms & Agri-Eco",
+        "events": "Events & Accommodations",
+        "restaurants": "Restaurants & Cafés",
+        "adventure": "Adventure & Eco",
+        "aboutPortal": "About the Portal",
+        "accessibility": "Accessibility",
+        "foi": "Freedom of Information",
+        "openData": "Open Data PH"
+      }
+    },
+    "documentPage": {
+      "noDocument": "No document specified",
+      "loadFailed": "Failed to load document",
+      "loading": "Loading document...",
+      "notFound": "Document Not Found",
+      "seoDescription": "Government service information for {{slug}}"
+    },
+    "dpwh": {
+      "loading": "Loading DPWH projects...",
+      "loadFailed": "Failed to load DPWH data",
+      "title": "DPWH Infrastructure Projects — Tanay, Rizal",
+      "dataSourcedFrom": "Data sourced from",
+      "lastUpdated": "Last updated:",
+      "totalProjects": "Total Projects",
+      "completed": "Completed",
+      "ongoing": "On-Going",
+      "forProcurement": "For Procurement",
+      "notStarted": "Not Started",
+      "totalBudget": "Total Budget",
+      "searchPlaceholder": "Search projects, contract IDs, contractors...",
+      "allStatuses": "All Statuses",
+      "statuses": {
+        "Completed": "Completed",
+        "On-Going": "On-Going",
+        "For Procurement": "For Procurement",
+        "Not Started": "Not Started",
+        "Not Yet Started": "Not Yet Started",
+        "Terminated": "Terminated"
+      },
+      "allCategories": "All Categories",
+      "allYears": "All Years",
+      "sort": "Sort",
+      "fields": {
+        "contractId": "Contract ID",
+        "description": "Description",
+        "category": "Category",
+        "status": "Status",
+        "budget": "Budget",
+        "progress": "Progress",
+        "year": "Year",
+        "contractor": "Contractor",
+        "program": "Program",
+        "sourceOfFunds": "Source of Funds"
+      },
+      "asc": "Asc",
+      "desc": "Desc",
+      "toggleSort": "Toggle sort direction",
+      "hideDetails": "Hide details",
+      "viewDetails": "View details",
+      "noMatches": "No projects match your filters.",
+      "showing": "Showing {{start}}–{{end}} of {{total}} projects",
+      "previous": "Previous",
+      "next": "Next",
+      "footerNote": "Data retrieved from the DPWH Transparency Portal API. For the most up-to-date information, visit"
+    },
+    "seo": {
+      "defaultTitle": "{{siteName}} - Official Government Website",
+      "defaultDescription": "Official website of {{siteName}}. Access government services, information, and resources."
+    }
   }
 }

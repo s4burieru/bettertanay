@@ -20,6 +20,7 @@ export const mainNavigation: NavigationItem[] = [
     children: [
       ...(servicesData.categories as Category[]).map(category => ({
         label: category.category,
+        translationKey: `services.categories.${category.slug}.name`,
         href: `/services/${category.slug}`,
       })),
     ],

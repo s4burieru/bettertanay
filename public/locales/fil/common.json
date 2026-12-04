@@ -71,14 +71,46 @@
     "viewAll": "Tingnan ang Lahat ng Serbisyo",
     "viewAllCategory": "Tingnan Lahat",
     "categories": {
-      "health-services": { "name": "Mga Serbisyong Pangkalusugan" },
-      "education": { "name": "Edukasyon" },
-      "business": { "name": "Negosyo" },
-      "social-welfare": { "name": "Pangkalahatang Kapakanan" },
-      "garbage-waste-disposal": { "name": "Basura at Pagtatapon" },
-      "environment": { "name": "Kalikasan" },
-      "housing-land-use": { "name": "Pabahay" },
-      "disaster-preparedness": { "name": "Sakuna" }
+      "health-services": {
+        "name": "Mga Serbisyong Pangkalusugan",
+        "description": "Saan magpapa-check-up, magpapabakuna, at kukuha ng gamot nang libre; aling mga ospital ang available; at mga detalye ng health program sa inyong lugar."
+      },
+      "education": {
+        "name": "Edukasyon",
+        "description": "Saan maaaring ipasok ang mga bata sa daycare o preschool, paano mag-apply ng scholarship, at anong suporta sa edukasyon ang iniaalok ng LGU."
+      },
+      "business": {
+        "name": "Negosyo at Kabuhayan",
+        "description": "Anong mga permit at clearance ang kailangan, saan magbabayad ng buwis o magre-new ng permit, at anong mga pagkakataon sa kabuhayan at kalakalan ang iniaalok."
+      },
+      "social-welfare": {
+        "name": "Kapakanang Panlipunan",
+        "description": "Anong tulong ang available para sa mga matatanda, PWD, solo parent, at mahihirap na pamilya, pati ang detalye ng relief goods at tulong sa kabuhayan."
+      },
+      "agriculture-fisheries": {
+        "name": "Agrikultura at Pangingisda",
+        "description": "Anong suporta sa pagsasaka o pangingisda ang available, kabilang ang binhi, abono, beterinaryo, at saan makikisali sa pagsasanay o manghiram ng kagamitan."
+      },
+      "infrastructure-public-works": {
+        "name": "Imprastraktura at Public Works",
+        "description": "Paano i-report ang sira sa kalsada o kanal, saan humiling ng suplay ng tubig, at paano gamitin ang mga pampublikong pasilidad at palengke."
+      },
+      "garbage-waste-disposal": {
+        "name": "Basura at Pagtatapon",
+        "description": "Iskedyul ng pagkolekta ng basura, alituntunin sa pagtatapon, at tamang paraan ng pagtatapon ng iba't ibang uri ng basura."
+      },
+      "environment": {
+        "name": "Kalikasan",
+        "description": "Mga aktibidad sa paglilinis at pagtatanim ng puno, alituntunin sa proteksyon ng kalikasan, at mga programang konserbasyon."
+      },
+      "disaster-preparedness": {
+        "name": "Paghahanda sa Sakuna",
+        "description": "Mga planong paghahanda sa sakuna, impormasyon sa emergency response, at mga pamamaraan ng paglilikas."
+      },
+      "housing-land-use": {
+        "name": "Pabahay at Paggamit ng Lupa",
+        "description": "Paano mag-apply sa mga proyektong pabahay, anong zoning at building permit ang kailangan, at saan available ang mga relocation site."
+      }
     }
   },
   "governmentActivity": {
@@ -179,7 +211,7 @@
     "phoneHours": "Lun–Biy, 8AM–5PM",
     "email": "Email",
     "emailResponse": "Sagot sa loob ng 2 araw na trabaho",
-    "address": "Address",
+    "address": "Adres",
     "addressLine1": "Munisipyo ng Tanay, Rizal",
     "addressLine2": "M.H Del Pilar St., Brgy. Plaza Aldea, Tanay, Rizal",
     "viewAll": "Tingnan ang Lahat ng Departamento"
@@ -204,17 +236,17 @@
     "placeholderDesc": "Awtomatikong maglo-load ang timeline ng Facebook kapag malapit na ang seksyong ito sa iyong screen."
   },
   "footer": {
-    "mission": "Empowering the people of Tanay with transparent access to government services, programs, and public funds.",
-    "quickLinks": "Quick Links",
-    "resources": "Resources",
-    "cost": "Cost to the People of Tanay = ₱0",
-    "costLabel": "Cost to the People of Tanay =",
-    "buildCostLabel": "Cost to Build the Site =",
-    "volunteer": "Volunteer with us",
-    "contribute": "Contribute code with us",
-    "copyright": "© 2026 BetterTanay.org · CC0 1.0 Universal · v0.2.0",
-    "attribution": "All public information sourced from official government portals.",
-    "builtBy": "Built by"
+    "mission": "Binibigyang kapangyarihan ang mga mamamayan ng Tanay sa pamamagitan ng bukas na access sa mga serbisyo, programa, at ponda ng pamahalaan.",
+    "quickLinks": "Mga Mabilis na Link",
+    "resources": "Mga Yaman",
+    "cost": "Gastos sa mga Mamamayan ng Tanay = ₱0",
+    "costLabel": "Gastos sa mga Mamamayan ng Tanay =",
+    "buildCostLabel": "Gastos sa Paggawa ng Site =",
+    "volunteer": "Makipagboluntaryo",
+    "contribute": "Mag-ambag ng code",
+    "copyright": "BetterTanay.org  MIT | CC BY 4.0  Lahat ng pampublikong impormasyon ay mula sa opisyal na portal ng pamahalaan.",
+    "attribution": "Lahat ng pampublikong impormasyon ay mula sa opisyal na portal ng pamahalaan.",
+    "builtBy": "Ginawa ni"
   },
   "navbar": {
     "government": "Pamahalaan",
@@ -225,6 +257,7 @@
     "statistics": "Estadistika",
     "legislative": "Lehislatura",
     "transparency": "Katapatan",
+    "tourism": "Turismo",
     "contact": "Makipag-ugnayan"
   },
   "joinUs": {
@@ -239,5 +272,311 @@
     "or": "o",
     "joinDiscord": "Sumali sa Discord",
     "features": "🚀 Imprastraktura • 💡 Mentorship • 🤝 Komunidad • 🏢 Espasyo sa Opisina"
+  },
+  "copy": {
+    "home": {
+      "seoTitle": "Tahanan",
+      "seoDescription": "Opisyal na portal ng komunidad ng Munisipyo ng Tanay, Rizal. I-access ang impormasyon ng lokal na pamahalaan, mga serbisyong pambayan, destinasyong turismo, mga barangay, at mga yaman ng komunidad."
+    },
+    "common": {
+      "loading": "Naglo-load...",
+      "categoryNotFound": "Hindi natagpuan ang kategorya",
+      "categoryNotFoundDesc": "Ang kategoryang hinahanap mo ay hindi umiiral.",
+      "home": "Tahanan",
+      "breadcrumb": "Breadcrumb",
+      "viewProfile": "Tingnan ang profile",
+      "switchToEnglish": "Lumipat sa Ingles",
+      "switchToFilipino": "Lumipat sa Filipino",
+      "toggleNavigation": "I-toggle ang nabigasyon"
+    },
+    "servicesPage": {
+      "seoTitle": "Mga Serbisyo",
+      "seoDescription": "Lahat ng serbisyong ibinibigay ng pamahalaang {{government}}. Hanapin ang kailangan mo para sa pagkamamamayan, negosyo, edukasyon, at iba pa.",
+      "allServices": "Lahat ng serbisyong pambayan",
+      "loading": "Naglo-load ng mga serbisyo..."
+    },
+    "servicesSection": {
+      "badge": "Mga Serbisyo"
+    },
+    "governmentPage": {
+      "seoTitle": "Pamahalaan",
+      "seoDescription": "Mga departamento at opisina ng pamahalaang {{government}}. Hanapin ang impormasyon tungkol sa estruktura at serbisyo ng lokal na pamahalaan.",
+      "eyebrow": "Estruktura at mga Opisyal",
+      "title": "Pamahalaan",
+      "subtitle": "Kilalanin ang pamunuan at mga opisinang naglilingkod sa Tanay, Rizal, kabilang ang mga inihalal na opisyal at departamento ng munisipyo.",
+      "executiveTitle": "Sangay Ehekutibo",
+      "executiveDesc": "Ang mga ehekutibong opisyal na namumuno sa pamahalaan ng Tanay",
+      "sbTitle": "Mga Miyembro ng Sangguniang Bayan",
+      "sbDesc": "Mga Konsehal ng Munisipyo na naglilingkod sa mga mamamayan ng Tanay",
+      "departmentsTitle": "Mga Pinuno ng Departamento at Pangunahing Opisina",
+      "departmentsDesc": "Mga opisina ng munisipyo na nagbibigay ng serbisyo sa mga mamamayan",
+      "barangaysTitle": "Mga Barangay ng Tanay",
+      "barangaysDesc": "20 Barangay na naglilingkod sa ating komunidad",
+      "noContact": "Walang available na pinagkukunan ng kontak",
+      "loading": "Naglo-load ng mga opisyal..."
+    },
+    "statisticsPage": {
+      "seoTitle": "Estadistika",
+      "seoDescription": "Mga pangunahing istatistika at demograpikong datos para sa Munisipyo ng Tanay, Rizal.",
+      "eyebrow": "Munisipyo ng Tanay",
+      "title": "Estadistika",
+      "subtitle": "Mga pangunahing numero at datos ng kompetitibidad para sa Tanay, Rizal batay sa opisyal na pinagkukunan ng pamahalaan.",
+      "municipalProfile": "Profile ng Munisipyo",
+      "cmciTitle": "DTI CMCI 2024 — 5 na Haligi",
+      "fullProfile": "Buong Profile",
+      "calloutTitle": "Nanguna ang Lalawigan ng Rizal bilang Pinaka-kompetitibong Lalawigan sa Pilipinas.",
+      "calloutDesc": "Batay sa 2024 DTI Cities and Municipalities Competitiveness Index (CMCI), nanguna ang Rizal sa buong bansa sa pangkalahatang kompetitibidad ng lalawigan.",
+      "score": "Marka: {{score}}",
+      "rank": "ranggo",
+      "barangaysTitle": "20 Barangay ng Tanay, Rizal",
+      "barangaysDesc": "Mga bilang ng populasyon mula sa Senso ng 2020 ng Philippine Statistics Authority (PSA)",
+      "dataSourcesTitle": "Mga Pinagkukunan ng Datos at Yaman",
+      "stats": {
+        "population": {
+          "label": "Populasyon",
+          "desc": "Datos ng senso ng 2020 ng PSA"
+        },
+        "barangays": {
+          "label": "Mga Barangay",
+          "desc": "Mga yunit ng politika"
+        },
+        "area": {
+          "label": "Kabuuang Lawak ng Lupa",
+          "desc": "Lawak ng lupa ng munisipyo"
+        },
+        "classification": {
+          "label": "Klasipikasyon ng Kita",
+          "desc": "Klase ng kita ng munisipyo"
+        },
+        "growth": {
+          "label": "Taunang Rate ng Paglago",
+          "desc": "Panahon ngenso 2015–2020"
+        },
+        "voters": {
+          "label": "Mga Rehistradong Botante",
+          "desc": "Datos ng COMELEC 2019"
+        },
+        "elevation": { "label": "Taas", "desc": "Sa ibabaw ng antas ng dagat" },
+        "cmciRank": {
+          "label": "Pangkalahatang Ranggo sa CMCI",
+          "desc": "Ranggo ng munisipyo sa CMCI 2024"
+        }
+      },
+      "pillars": {
+        "economicDynamism": "Dinamismong Pang-ekonomiya",
+        "governmentEfficiency": "Kahusayan ng Pamahalaan",
+        "infrastructure": "Imprastraktura",
+        "resiliency": "Katatagan",
+        "innovation": "Inobasyon"
+      },
+      "resourceDescs": {
+        "psa": "Datos ng senso at populasyon",
+        "philatlas": "Datos ng heograpiya at demograpiya",
+        "dti": "Index ng kompetitibidad ng lungsod/munisipyo",
+        "openData": "Mga bukas na dataset ng pamahalaan",
+        "blgf": "Bureau of Local Government Finance"
+      }
+    },
+    "transparencyPage": {
+      "seoTitle": "Katapatan",
+      "seoDescription": "Mga dokumento ng katapatan, ulat ng badyet, at mga rekord ng FOI para sa Munisipyo ng Tanay, Rizal.",
+      "eyebrow": "Bukas na Pamahalaan",
+      "title": "Katapatan",
+      "subtitle": "Mga pampublikong dokumento, pahayag ng badyet, at ulat ng pananagutan para sa Munisipyo ng Tanay, Rizal.",
+      "commitmentTitle": "Pangako sa Buong Pagbubunyag",
+      "commitmentDesc": "Ang Munisipyo ng Tanay ay nakatuon sa DILG Full Disclosure Policy, na nagbibigay sa publiko ng lahat ng datos pinansyal at pagganap alinsunod sa Republic Act 7160 at Executive Order 2.",
+      "externalTitle": "Mga Panlabas na Yaman ng Pananagutan",
+      "externalDescs": {
+        "foi": "Magsumite ng kahilingan sa FOI",
+        "philgeps": "Portal ng pagbili ng pamahalaan",
+        "openData": "Mga dataset ng pamahalaan",
+        "blgf": "Bureau of Local Government Finance",
+        "coa": "Commission on Audit",
+        "dbm": "Department of Budget and Management"
+      }
+    },
+    "tourismPage": {
+      "seoTitle": "Turismo",
+      "seoDescription": "Tuklasin ang Tanay, Rizal — isang pintuan sa Sierra Madre na may mga kahanga-hangang likas na destinasyon, talon, tanawin ng bundok, lugar ng peregrinasyon, at makulay na eco-cultural tourism.",
+      "title": "Turismo",
+      "tagline": "\"Tahanan ng Adventure at Nature Experience\"",
+      "subtitle": "Tuklasin ang Tanay — kilala sa mga kahanga-hangang tanawin ng bundok, makasaysayang simbahan, destinasyong eco-turismo, talon at ilog, mga adventure trail, mayamang pamana ng kultura, at makulay na Hane Festival sa puso ng Rizal.",
+      "unityBadge": "\"Hane\" — Isang Simbolo ng Pagkakaisa",
+      "gatewayBadge": "Pintuan sa mga Likas na Tanawin ng Rizal",
+      "establishmentsBadge": "{{count}} na mga establishment",
+      "follow": "Sundan ang @TanayTourism",
+      "browseByCategory": "Mag-browse ayon sa Kategorya",
+      "listingOne": "{{count}} listing",
+      "listingMany": "{{count}} na mga listing",
+      "cultureEyebrow": "Kultura at Identidad",
+      "cultureTitle": "Ano ang Natatangi sa Tanay",
+      "culture": {
+        "identity": {
+          "title": "Makasaysayang Identidad",
+          "subtitle": "Isang Bayang Nakaugat sa Pananampalataya at Kasaysayan",
+          "body": "Kilala ang Tanay sa malalim na pinag-ugatan sa kasaysayan, mga tradisyong sa mga siglo na ang tanda, at matibay na identidad ng kultura. Itinatag noong panahon ng kolonyalismong Espanyol, nananatiling tahanan ito ng mga napanatiling landmark na pamana at mga lokal na kaugaliang ipinasa sa mga henerasyon."
+        },
+        "churches": {
+          "title": "Mga Simbahan at Peregrinasyon",
+          "subtitle": "Mga Simbahan · Monasteryo · Espirituwal na Destinasyon",
+          "body": "Ang makasaysayang Simbahan ng Parokya ng San Ildefonso de Toledo ay isa sa pinakamatandang simbahan sa Rizal, na kilala sa kahanga-hangang Baroque architecture at pamana ng relihiyon. Tahanan din ang Tanay ng mga destinasyong peregrinasyon gaya ng Regina RICA, na dinarayo ng mga bisitang naghahanap ng kapayapaan, pagninilay, at magagandang tanawin ng bundok."
+        },
+        "festivals": {
+          "title": "Mga Pista at Lokal na Kultura",
+          "subtitle": "Hane Festival · Sining · Tradisyon",
+          "body": "Ipinagdiriwang ng makulay na Hane Festival ang pagkakaisa, katatagan, at kultura ng mga mamamayan ng Tanay. Hinango sa lokal na salitang “Hane,” na nangangahulugang kasunduan o pagkakaisa, nagtatampok ang pista ng street dancing, mga pagtatanghal na pangkultura, lokal na sining, musika, at pagdiriwang ng komunidad tuwing Nobyembre."
+        },
+        "nature": {
+          "title": "Turismong Kalikasan at Adventure",
+          "subtitle": "Mga Bundok · Ilog · Talon · Trail",
+          "body": "Bilang isa sa mga nangungunang destinasyong eco-turismo ng Rizal, nag-aalok ang Tanay ng mga kahanga-hangang tanawin at outdoor adventure. Tinutuklas ng mga bisita ang mga lugar gaya ng Daranak Falls, Masungi Georeserve, at magagandang kabundukan ng Sierra Madre, na sikat sa hiking, camping, pagbibisikleta, at pagtakas sa kalikasan."
+        },
+        "highlands": {
+          "title": "Mga Magandang Kapatagan at Destinasyong Eco",
+          "subtitle": "Sea of Clouds · Tanawin ng Sierra Madre · Pahinga sa Kalikasan",
+          "body": "Mula sa mga tanawang bundok at pahingahan sa tabi ng ilog hanggang sa malamig na resort sa kapatagan, naging paboritong destinasyon ang Tanay ng mga manlalakbay na naghahanap ng kalikasan, adventure, at pahinga sa labas lang ng Metro Manila."
+        }
+      },
+      "categoryDescs": {
+        "heritage": "Mga makasaysayang dambana, simbahang kolonyal, museo ng komunidad, at buhay na tradisyong pang-sining.",
+        "nature": "Mga natural na pool at pribadong resort na gumagamit ng malamig at walang kemikal na tubig.",
+        "farms": "Mga agri-eco park, farmstay, orchard, at karanasang farm-to-table.",
+        "stay": "Mga function hall, glamping cabin, at vacation home rentals.",
+        "restaurants": "Mga café, restaurant, at catering na nagtatampok ng lutuing Tanay.",
+        "adventure": "Mga outdoor adventure park at aktibidad sa kalikasan."
+      },
+      "categories": {
+        "heritage": "Pamana at Kultura",
+        "nature": "Mga Talon at Ilog",
+        "farms": "Mga Buki at Agri-Tour",
+        "stay": "Camping at Staycation",
+        "restaurants": "Mga Café at Kainan",
+        "adventure": "Adventure at Eco"
+      },
+      "notFound": "Hindi natagpuan ang kategorya.",
+      "viewAllCategories": "Tingnan ang lahat ng kategorya ng turismo",
+      "establishmentOne": "{{count}} establishment",
+      "establishmentMany": "{{count}} na mga establishment",
+      "searchPlaceholder": "Maghanap ng {{category}}...",
+      "noResults": "Walang natagpuang resulta.",
+      "noResultsHint": "Subukan ang ibang search term.",
+      "contactOffice": "Makipag-ugnayan sa Tourism Office",
+      "facebookPage": "Pahina sa Facebook",
+      "visitWebsite": "Bisitahin ang Website"
+    },
+    "tourismSection": {
+      "title": "Tuklasin ang Tanay",
+      "subtitle": "Ang Tahanan ng Adventure at Nature and Experience (HANE).",
+      "viewAll": "Tingnan Lahat ng Turismo",
+      "explore": "Tuklasin",
+      "browseByCategory": "Mag-browse ayon sa kategorya",
+      "all": "Lahat ng {{count}}",
+      "tags": {
+        "heritage": "Pamana",
+        "nature": "Kalikasan",
+        "adventure": "Adventure"
+      },
+      "highlights": {
+        "tanayChurch": "Itinayo noong 1773, kilala ang simbahang ito sa Baroque architecture at makasaysayang halaga nito sa Tanay.",
+        "reginaRica": "Isang kilalang destinasyong peregrinasyon na may higanteng estatwa ng Mahal na Birhen Maria, retreat facilities, at magagandang tanawin ng bundok.",
+        "daranakFalls": "Isa sa pinakasikat na likas na yaman ng Tanay, na may malamig na tubig na napapalibutan ng luntiang kagubatan at mga pormasyong bato.",
+        "calinawanCave": "Isang makasaysayang sistema ng kuweba na pinaniniwalaang nagsilbing taguan noong panahon ng digmaan at sikat na ngayon sa guided exploration."
+      }
+    },
+    "sitemapPage": {
+      "seoTitle": "Sitemap",
+      "seoDescription": "Buong sitemap ng portal ng komunidad ng Tanay, Rizal — tingnan ang lahat ng pahina, seksyon, at lokal na impormasyon kabilang ang turismo, pamahalaan, barangay, at serbisyo.",
+      "title": "Sitemap",
+      "subtitle": "Isang kumpletong listahan ng lahat ng pahina at seksyon sa portal na ito.",
+      "sections": {
+        "home": "Tahanan",
+        "services": "Mga Serbisyo",
+        "government": "Pamahalaan",
+        "transparency": "Katapatan",
+        "statistics": "Estadistika",
+        "tourism": "Turismo",
+        "contact": "Makipag-ugnayan",
+        "quickLinks": "Mga Mabilis na Link"
+      },
+      "children": {
+        "departments": "Mga Departamento at Opisyal",
+        "legislative": "Lehislatura (Munisipal na Konseho)",
+        "localOfficials": "Direktoryo ng mga Lokal na Opisyal",
+        "fullDisclosure": "Patakaran sa Buong Pagbubunyag",
+        "transparencyDocs": "Mga Dokumento ng Katapatan",
+        "reports": "Mga Ulat at Estadistika",
+        "municipalProfile": "Profile ng Munisipyo",
+        "barangayData": "Datos ng Barangay",
+        "heritageSites": "Mga Lugar na Pamana",
+        "resorts": "Mga Resort",
+        "farms": "Mga Buki at Agri-Eco",
+        "events": "Mga Kaganapan at Accommodation",
+        "restaurants": "Mga Restaurant at Café",
+        "adventure": "Adventure at Eco",
+        "aboutPortal": "Tungkol sa Portal",
+        "accessibility": "Accessibility",
+        "foi": "Kalayaan sa Impormasyon",
+        "openData": "Open Data PH"
+      }
+    },
+    "documentPage": {
+      "noDocument": "Walang tinukoy na dokumento",
+      "loadFailed": "Nabigong i-load ang dokumento",
+      "loading": "Naglo-load ng dokumento...",
+      "notFound": "Hindi Natagpuan ang Dokumento",
+      "seoDescription": "Impormasyon ng serbisyong pambayan para sa {{slug}}"
+    },
+    "dpwh": {
+      "loading": "Naglo-load ng mga proyekto ng DPWH...",
+      "loadFailed": "Nabigong i-load ang datos ng DPWH",
+      "title": "Mga Proyektong Imprastraktura ng DPWH — Tanay, Rizal",
+      "dataSourcedFrom": "Datos mula sa",
+      "lastUpdated": "Huling na-update:",
+      "totalProjects": "Kabuuang Proyekto",
+      "completed": "Natapos",
+      "ongoing": "Isinasagawa",
+      "forProcurement": "Para sa Procurement",
+      "notStarted": "Hindi Pa Nagsisimula",
+      "totalBudget": "Kabuuang Badyet",
+      "searchPlaceholder": "Maghanap ng proyekto, contract ID, kontratista...",
+      "allStatuses": "Lahat ng Status",
+      "statuses": {
+        "Completed": "Natapos",
+        "On-Going": "Isinasagawa",
+        "For Procurement": "Para sa Procurement",
+        "Not Started": "Hindi Pa Nagsisimula",
+        "Not Yet Started": "Hindi Pa Sinisimulan",
+        "Terminated": "Itinigil"
+      },
+      "allCategories": "Lahat ng Kategorya",
+      "allYears": "Lahat ng Taon",
+      "sort": "Pag-uuri",
+      "fields": {
+        "contractId": "Contract ID",
+        "description": "Deskripsyon",
+        "category": "Kategorya",
+        "status": "Status",
+        "budget": "Badyet",
+        "progress": "Progreso",
+        "year": "Taon",
+        "contractor": "Kontratista",
+        "program": "Programa",
+        "sourceOfFunds": "Pinagkukunan ng Pondo"
+      },
+      "asc": "Pataas",
+      "desc": "Pababa",
+      "toggleSort": "Ibaligtad ang pag-uuri",
+      "hideDetails": "Itago ang mga detalye",
+      "viewDetails": "Tingnan ang mga detalye",
+      "noMatches": "Walang proyektong tumutugma sa iyong filter.",
+      "showing": "Nagpapakita ng {{start}}–{{end}} sa {{total}} na proyekto",
+      "previous": "Nauna",
+      "next": "Susunod",
+      "footerNote": "Kinukuha ang datos mula sa DPWH Transparency Portal API. Para sa pinakabagong impormasyon, bisitahin ang"
+    },
+    "seo": {
+      "defaultTitle": "{{siteName}} - Opisyal na Website ng Pamahalaan",
+      "defaultDescription": "Opisyal na website ng {{siteName}}. I-access ang mga serbisyo, impormasyon, at yaman ng pamahalaan."
+    }
   }
 }
