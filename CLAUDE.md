@@ -68,11 +68,11 @@ Example: `{MAYOR}` in the markdown is replaced with the `MAYOR` value from `exec
 ### Internationalization
 
 - i18next with `HttpBackend` loads translation files from `public/locales/{lang}/common.json`
-- Language detection order: `localStorage` → `navigator` → `htmlTag`
+- Language detection order: `localStorage` only; English (`en`) is the default when nothing is saved
 - Fallback language: `en`
 - Supported languages are defined in `src/types/index.ts` (`LanguageType`)
 - `public/locales/en/common.json` and `public/locales/fil/common.json` are loaded; `fil` uses `fallbackLng: 'en'` for any missing key
-- A saved language in `localStorage` (`i18nextLng`) takes precedence over browser detection; the active language is reflected in `<html lang>`
+- A saved language in `localStorage` (`i18nextLng`) takes precedence over the English default; the active language is reflected in `<html lang>`
 - Only UI **copywriting** is translated. Information/data (proper nouns, office names, addresses, figures, and all YAML/Markdown/JSON content under `content/` and `src/data/`) stays in English
 
 ### Environment Variables

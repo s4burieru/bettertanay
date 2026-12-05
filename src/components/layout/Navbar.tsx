@@ -382,6 +382,22 @@ const Navbar: React.FC = () => {
                         </div>
                       </div>
                     </>
+                  ) : item.href.startsWith('http') ? (
+                    <a
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`px-3 py-2 text-sm font-medium rounded-md transition-colors ${
+                        isActive(item.href)
+                          ? 'text-primary-700 bg-primary-50'
+                          : 'text-gray-700 hover:text-primary-700 hover:bg-primary-50'
+                      }`}
+                    >
+                      {t(
+                        `navbar.${item.label.replace(' ', '').toLowerCase()}`,
+                        item.label
+                      )}
+                    </a>
                   ) : (
                     <Link
                       to={item.href}
@@ -516,6 +532,22 @@ const Navbar: React.FC = () => {
                         </div>
                       )}
                     </>
+                  ) : item.href.startsWith('http') ? (
+                    <a
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`block px-3 py-2 text-sm font-medium rounded-md transition-colors ${
+                        isActive(item.href)
+                          ? 'text-primary-700 bg-primary-50'
+                          : 'text-gray-700 hover:bg-gray-50'
+                      }`}
+                    >
+                      {t(
+                        `navbar.${item.label.replace(' ', '').toLowerCase()}`,
+                        item.label
+                      )}
+                    </a>
                   ) : (
                     <Link
                       to={item.href}
