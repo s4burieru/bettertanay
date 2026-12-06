@@ -75,6 +75,30 @@ const CATEGORY_ICONS: Record<string, typeof Building2> = {
   'Water Provision and Storage': Droplets,
 };
 
+// Shortened display names for very long raw category values.
+// Filtering still uses the original raw value; this only shortens the label.
+const CATEGORY_LABELS: Record<string, string> = {
+  'Buildings: Construction - without Piles - Low Rise - Concrete (Frame) (1 to 5 Storeys)':
+    'Buildings: Construction - Low Rise Frame',
+  'Roads: Construction - Drainage (e.g. Reinforced Concrete Pipe Culvert, Reinforced Concrete Box Culvert)':
+    'Roads: Construction - Drainage',
+  'Roads: Construction - Slope Protection using Structural Measures (e.g. Revetment, Retaining Structures, Rock Netting, Concrete Crib, Shotcrete, MSE Walls, Gabions, Riprap, Masonry)':
+    'Roads: Construction - Slope Protection',
+};
+
+const MAX_CATEGORY_LABEL_LENGTH = 40;
+
+function getCategoryLabel(category: string): string {
+  const mapped = CATEGORY_LABELS[category];
+  if (mapped) return mapped;
+  // Drop trailing "(e.g. ...)" examples, then hard-truncate anything still long.
+  let label = category.replace(/\s*\(e\.g\..*\)\s*$/i, '').trim();
+  if (label.length > MAX_CATEGORY_LABEL_LENGTH) {
+    label = `${label.slice(0, MAX_CATEGORY_LABEL_LENGTH - 1).trimEnd()}…`;
+  }
+  return label;
+}
+
 function formatCurrency(amount: number): string {
   if (amount >= 1e9) return `₱${(amount / 1e9).toFixed(2)}B`;
   if (amount >= 1e6) return `₱${(amount / 1e6).toFixed(2)}M`;
@@ -331,7 +355,8 @@ export default function DPWHProjects() {
 
         {/* Filters */}
         <div className="flex flex-col lg:flex-row lg:flex-wrap lg:items-center gap-2 sm:gap-3 mb-6">
-          <div className="relative w-full lg:w-auto lg:flex-1 lg:min-w-56 lg:max-w-md">
+          {/* Search */}
+          <div className="relative w-full lg:w-auto lg:flex-1 lg:min-w-56">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
             <input
               type="text"
@@ -344,69 +369,93 @@ export default function DPWHProjects() {
               className="w-full pl-9 pr-4 py-2 text-sm border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none"
             />
           </div>
-          <div className="grid grid-cols-2 gap-2 sm:gap-3 w-full lg:flex lg:flex-wrap lg:w-auto">
-            <select
-              value={statusFilter}
-              onChange={e => {
-                setStatusFilter(e.target.value);
-                setPage(1);
-              }}
-              className="w-full lg:w-auto text-sm border border-gray-200 rounded-lg pl-3 pr-8 lg:pr-10 py-2 focus:ring-2 focus:ring-primary-500 outline-none"
-            >
-              <option value="All">{t('copy.dpwh.allStatuses')}</option>
-              <option value="Completed">
-                {t('copy.dpwh.statuses.Completed')}
-              </option>
-              <option value="On-Going">
-                {t('copy.dpwh.statuses.On-Going')}
-              </option>
-              <option value="For Procurement">
-                {t('copy.dpwh.statuses.For Procurement')}
-              </option>
-              <option value="Not Started">
-                {t('copy.dpwh.statuses.Not Started')}
-              </option>
-              <option value="Not Yet Started">
-                {t('copy.dpwh.statuses.Not Yet Started')}
-              </option>
-              <option value="Terminated">
-                {t('copy.dpwh.statuses.Terminated')}
-              </option>
-            </select>
-            <select
-              value={categoryFilter}
-              onChange={e => {
-                setCategoryFilter(e.target.value);
-                setPage(1);
-              }}
-              className="w-full lg:w-auto text-sm border border-gray-200 rounded-lg pl-3 pr-8 lg:pr-10 py-2 focus:ring-2 focus:ring-primary-500 outline-none"
-            >
-              {categories.map(c => (
-                <option key={c} value={c}>
-                  {c === 'All' ? t('copy.dpwh.allCategories') : c}
+
+          {/* Filter dropdowns: always in a row, never stacked */}
+          <div className="grid grid-cols-3 gap-2 sm:gap-3 w-full lg:flex lg:w-auto">
+            <div className="relative w-full min-w-0 lg:w-40">
+              <select
+                value={statusFilter}
+                onChange={e => {
+                  setStatusFilter(e.target.value);
+                  setPage(1);
+                }}
+                className="w-full min-w-0 appearance-none text-xs sm:text-sm border border-gray-200 rounded-lg pl-2 pr-8 sm:pl-3 sm:pr-9 py-2 focus:ring-2 focus:ring-primary-500 outline-none"
+              >
+                <option value="All">{t('copy.dpwh.allStatuses')}</option>
+                <option value="Completed">
+                  {t('copy.dpwh.statuses.Completed')}
                 </option>
-              ))}
-            </select>
-            <select
-              value={yearFilter}
-              onChange={e => {
-                setYearFilter(e.target.value);
-                setPage(1);
-              }}
-              className="w-full lg:w-auto text-sm border border-gray-200 rounded-lg pl-3 pr-8 lg:pr-10 py-2 focus:ring-2 focus:ring-primary-500 outline-none"
-            >
-              {years.map(y => (
-                <option key={y} value={y}>
-                  {y === 'All' ? t('copy.dpwh.allYears') : y}
+                <option value="On-Going">
+                  {t('copy.dpwh.statuses.On-Going')}
                 </option>
-              ))}
-            </select>
-            <div className="flex items-center text-sm text-gray-500 px-1">
-              <Filter className="h-4 w-4 mr-1 shrink-0" />
-              <span className="whitespace-nowrap">
-                {filtered.length} of {summary.totalProjects}
-              </span>
+                <option value="For Procurement">
+                  {t('copy.dpwh.statuses.For Procurement')}
+                </option>
+                <option value="Not Started">
+                  {t('copy.dpwh.statuses.Not Started')}
+                </option>
+                <option value="Not Yet Started">
+                  {t('copy.dpwh.statuses.Not Yet Started')}
+                </option>
+                <option value="Terminated">
+                  {t('copy.dpwh.statuses.Terminated')}
+                </option>
+              </select>
+              <ChevronDown
+                aria-hidden="true"
+                className="pointer-events-none absolute right-2 top-1/2 h-4 w-4 -translate-y-1/2 pr-1 text-gray-400"
+              />
             </div>
+            <div className="relative w-full min-w-0 lg:w-48">
+              <select
+                value={categoryFilter}
+                onChange={e => {
+                  setCategoryFilter(e.target.value);
+                  setPage(1);
+                }}
+                className="w-full min-w-0 appearance-none text-xs sm:text-sm border border-gray-200 rounded-lg pl-2 pr-8 sm:pl-3 sm:pr-9 py-2 focus:ring-2 focus:ring-primary-500 outline-none"
+              >
+                {categories.map(c => (
+                  <option key={c} value={c} title={c}>
+                    {c === 'All'
+                      ? t('copy.dpwh.allCategories')
+                      : getCategoryLabel(c)}
+                  </option>
+                ))}
+              </select>
+              <ChevronDown
+                aria-hidden="true"
+                className="pointer-events-none absolute right-2 top-1/2 h-4 w-4 -translate-y-1/2 pr-1 text-gray-400"
+              />
+            </div>
+            <div className="relative w-full min-w-0 lg:w-32">
+              <select
+                value={yearFilter}
+                onChange={e => {
+                  setYearFilter(e.target.value);
+                  setPage(1);
+                }}
+                className="w-full min-w-0 appearance-none text-xs sm:text-sm border border-gray-200 rounded-lg pl-2 pr-8 sm:pl-3 sm:pr-9 py-2 focus:ring-2 focus:ring-primary-500 outline-none"
+              >
+                {years.map(y => (
+                  <option key={y} value={y}>
+                    {y === 'All' ? t('copy.dpwh.allYears') : y}
+                  </option>
+                ))}
+              </select>
+              <ChevronDown
+                aria-hidden="true"
+                className="pointer-events-none absolute right-2 top-1/2 h-4 w-4 -translate-y-1/2 pr-1 text-gray-400"
+              />
+            </div>
+          </div>
+
+          {/* Result count */}
+          <div className="flex items-center text-sm text-gray-500 px-1 whitespace-nowrap lg:ml-auto">
+            <Filter className="h-4 w-4 mr-1 shrink-0" />
+            <span>
+              {filtered.length} of {summary.totalProjects}
+            </span>
           </div>
         </div>
 
@@ -595,8 +644,8 @@ export default function DPWHProjects() {
         </div>
 
         {/* Table (lg and up) */}
-        <div className="hidden lg:block overflow-x-auto rounded-xl border border-gray-200">
-          <table className="min-w-full divide-y divide-gray-200">
+        <div className="hidden lg:block overflow-hidden rounded-xl border border-gray-200">
+          <table className="w-full table-fixed divide-y divide-gray-200">
             <thead className="bg-gray-50">
               <tr>
                 <SortHeader field="contractId">
@@ -646,10 +695,12 @@ export default function DPWHProjects() {
                           {project.description}
                         </div>
                       </td>
-                      <td className="px-3 py-3 text-sm text-gray-600 whitespace-nowrap">
-                        <div className="flex items-center gap-1.5">
-                          <CatIcon className="h-3.5 w-3.5 text-gray-400" />
-                          {project.category}
+                      <td className="px-3 py-3 text-sm text-gray-600">
+                        <div className="flex items-center gap-1.5 min-w-0">
+                          <CatIcon className="h-3.5 w-3.5 text-gray-400 shrink-0" />
+                          <span className="truncate" title={project.category}>
+                            {getCategoryLabel(project.category)}
+                          </span>
                         </div>
                       </td>
                       <td className="px-3 py-3 whitespace-nowrap">
